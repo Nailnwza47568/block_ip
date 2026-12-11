@@ -1235,7 +1235,7 @@
                 <span class="queue-head-count" id="queueCount">0</span>
               </div>
               <div class="queue-list" id="queueList"></div>
-              <button type="button" class="inject-cta" data-action="inject">
+              <button type="button" class="inject-cta" id="queueInjectCta" data-action="inject">
                 <svg class="icon"><use href="#icon-plus"></use></svg> สร้างแจ้งเตือน FAKE
               </button>
             </section>
@@ -2263,6 +2263,7 @@
     const allPending = scopedRecords().filter(function(r){ return r.status === 'pending'; });
     const pending = sortNewest(allPending).slice(0, 3);
     $('queueCount').textContent = allPending.length;
+    $('queueInjectCta').classList.toggle('hidden', allPending.length === 0);
     const box = $('queueList');
     if (!pending.length) {
       box.innerHTML = '<div class="queue-empty">' +
