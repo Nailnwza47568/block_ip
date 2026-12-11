@@ -776,6 +776,8 @@
 .danger-link:hover{color:#fecdd3}
 
 @media (max-width:720px){
+  .pt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .pt-actions .btn{width:auto;font-size:.72rem;padding:8px 6px}
   .scope-bar{align-items:stretch;gap:8px}
   .scope-main{width:100%;flex-wrap:wrap}
   .scope-select{flex:1;min-width:0;max-width:none}
@@ -790,6 +792,7 @@
   .scope-label{display:none}
   .scope-select{font-size:.7rem}
   .email-toolbar-actions .btn{font-size:.72rem;padding:7px 9px}
+  .pt-actions{grid-template-columns:1fr}
 }
 
 .app-icon{
@@ -885,6 +888,9 @@
 .mini-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.06);margin-top:5px;overflow:hidden}
 .mini-bar i{display:block;height:100%;border-radius:99px;transition:width .5s ease}
 .apps-empty{padding:20px 16px;text-align:center;font-size:.7rem;color:var(--muted)}
+
+.pt-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pt-actions .btn{font-size:.76rem;padding:8px 11px}
 
 /* history */
 .filter-select{
@@ -1278,9 +1284,14 @@
             <svg class="icon"><use href="#icon-alert"></use></svg>
             <span>มี <strong id="pendingCountLabel">0</strong> แจ้งเตือนที่ยังไม่ได้รับการตรวจสอบ</span>
           </div>
-          <button type="button" class="btn btn-ok" id="approveAll">
-            <svg class="icon"><use href="#icon-check"></use></svg> ยืนยันทั้งหมด
-          </button>
+          <div class="pt-actions">
+            <button type="button" class="btn btn-ok" id="approveAll">
+              <svg class="icon"><use href="#icon-check"></use></svg> ยืนยันทั้งหมด
+            </button>
+            <button type="button" class="btn btn-bad" id="rejectAll">
+              <svg class="icon"><use href="#icon-x"></use></svg> ไม่อนุญาตทั้งหมด
+            </button>
+          </div>
         </div>
         <div class="pending-grid" id="pendingGrid"></div>
         <div id="pendingEmpty" class="empty hidden">
@@ -1352,10 +1363,6 @@
           </div>
           <div class="email-toolbar-actions">
             <span class="count-pill" id="emailSummary">0 อีเมล</span>
-            <button type="button" class="btn btn-bad" id="masterProtection">
-              <svg class="icon"><use href="#icon-bell-off"></use></svg>
-              <span id="masterProtectionLabel">หยุดรับทั้งหมด</span>
-            </button>
             <button type="button" class="btn btn-primary" data-action="add-email">
               <svg class="icon"><use href="#icon-plus"></use></svg> เพิ่มอีเมล
             </button>
@@ -2372,6 +2379,7 @@
     $('pendingEmpty').classList.toggle('hidden', pending.length > 0);
     $('pendingCountLabel').textContent = pending.length;
     $('approveAll').disabled = pending.length === 0;
+    $('rejectAll').disabled = pending.length === 0;
   }
 
   function renderBadges(){
@@ -2461,16 +2469,6 @@
   function renderEmails(){
     const total = state.accounts.length;
     const active = protectedAccounts().length;
-    const allPaused = total > 0 && active === 0;
-    const master = $('masterProtection');
-    master.classList.toggle('hidden', total === 0);
-    master.disabled = total === 0;
-    master.className = 'btn ' + (allPaused ? 'btn-ok' : 'btn-bad') + (total === 0 ? ' hidden' : '');
-    master.title = allPaused ? 'เปิดรับแจ้งเตือนจากทุกอีเมล' : 'หยุดรับแจ้งเตือนจากทุกอีเมล';
-    $('masterProtectionLabel').textContent = allPaused ? 'เปิดรับทั้งหมด' : 'หยุดรับทั้งหมด';
-    const use = master.querySelector('use');
-    if (use) use.setAttribute('href', allPaused ? '#icon-bell' : '#icon-bell-off');
-
     $('emailSummary').textContent = total + ' อีเมล · ' + active + ' เปิดป้องกัน';
     $('emailGrid').innerHTML = state.accounts.map(emailCard).join('');
     $('emailEmpty').classList.toggle('hidden', total > 0);
@@ -2589,6 +2587,30 @@
       persist();
       renderAll();
       toast('ยืนยันแจ้งเตือนทั้งหมด ' + pending.length + ' รายการแล้ว', 'success');
+    });
+  }
+
+  function rejectAll(){
+    const pending = scopedRecords().filter(function(r){ return r.status === 'pending'; });
+    if (!pending.length) return;
+    askConfirm({
+      title:'ไม่อนุญาตทั้งหมด ' + pending.length + ' รายการ?',
+      text:'ทุกแจ้งเตือนในคิวจะถูกบันทึกว่า “ไม่ใช่ฉัน” และย้ายออกจากคิวรอตรวจสอบ',
+      okText:'ไม่อนุญาตทั้งหมด',
+      tone:'danger',
+      icon:'x-circle'
+    }).then(function(ok){
+      if (!ok) return;
+      const now = new Date().toISOString();
+      pending.forEach(function(record){
+        record.status = 'denied';
+        record.decidedAt = now;
+        record.decidedBy = 'ผู้ดูแลระบบ';
+        record.denyReason = 'ไม่อนุญาตทั้งหมดโดยผู้ดูแลระบบ';
+      });
+      persist();
+      renderAll();
+      toast('ไม่อนุญาตแจ้งเตือนทั้งหมด ' + pending.length + ' รายการแล้ว', 'danger');
     });
   }
 
@@ -2812,37 +2834,6 @@
     toast(message, enable ? 'success' : 'info');
   }
 
-  function pauseAllProtection(){
-    if (!state.accounts.length || !protectedAccounts().length) return;
-    const wasAuto = state.settings.auto;
-    state.accounts.forEach(function(account){ account.protected = false; });
-    if (wasAuto) {
-      stopAuto();
-      state.settings.auto = false;
-    }
-    persist();
-    fillEmailSelect();
-    applyDefaultForm();
-    renderAll();
-    toast('หยุดรับแจ้งเตือนจากทุกอีเมลแล้ว' + (wasAuto ? ' · ปิดการจำลองอัตโนมัติ' : ''), 'danger');
-  }
-
-  function resumeAllProtection(){
-    if (!state.accounts.length) return;
-    state.accounts.forEach(function(account){ account.protected = true; });
-    persist();
-    fillEmailSelect();
-    applyDefaultForm();
-    renderAll();
-    toast('เปิดรับแจ้งเตือนจากทุกอีเมลแล้ว', 'success');
-  }
-
-  function toggleAllProtection(){
-    if (!state.accounts.length) return;
-    if (protectedAccounts().length) pauseAllProtection();
-    else resumeAllProtection();
-  }
-
   /* ---------- confirm / overlays ---------- */
   function askConfirm(options){
     return new Promise(function(resolve){
@@ -2853,7 +2844,7 @@
       $('confirmOk').className = 'btn ' + (options.tone === 'danger' ? 'btn-bad' : 'btn-primary');
       const icon = $('confirmIcon');
       icon.classList.toggle('danger', options.tone === 'danger');
-      icon.innerHTML = ICON(options.tone === 'danger' ? 'trash' : 'alert');
+      icon.innerHTML = ICON(options.icon || (options.tone === 'danger' ? 'trash' : 'alert'));
       $('confirmModal').classList.add('open');
       syncLock();
       setTimeout(function(){ $('confirmOk').focus(); }, 60);
@@ -3110,9 +3101,9 @@
     $('emailModal').addEventListener('click', function(event){
       if (event.target === $('emailModal')) closeEmailModal();
     });
-    $('masterProtection').addEventListener('click', toggleAllProtection);
 
     $('approveAll').addEventListener('click', approveAll);
+    $('rejectAll').addEventListener('click', rejectAll);
     $('closeDeny').addEventListener('click', closeDeny);
     $('cancelDeny').addEventListener('click', closeDeny);
     $('denyForm').addEventListener('submit', submitDeny);
