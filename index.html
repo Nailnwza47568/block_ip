@@ -956,6 +956,7 @@
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
     <symbol id="icon-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 10-12 0c0 6.5-3 6.5-3 6.5h18s-3 0-3-6.5"/><path d="M10.2 19a2 2 0 003.6 0"/></symbol>
+    <symbol id="icon-bell-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M18 8.5a6 6 0 00-9.2-5.1"/><path d="M6.2 6.2A6 6 0 006 8.5c0 6.5-3 6.5-3 6.5h13"/><path d="M10.2 19a2 2 0 003.6 0"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
     <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></symbol>
@@ -1351,6 +1352,10 @@
           </div>
           <div class="email-toolbar-actions">
             <span class="count-pill" id="emailSummary">0 อีเมล</span>
+            <button type="button" class="btn btn-bad" id="masterProtection">
+              <svg class="icon"><use href="#icon-bell-off"></use></svg>
+              <span id="masterProtectionLabel">หยุดรับทั้งหมด</span>
+            </button>
             <button type="button" class="btn btn-primary" data-action="add-email">
               <svg class="icon"><use href="#icon-plus"></use></svg> เพิ่มอีเมล
             </button>
@@ -2077,18 +2082,19 @@
     const records = scopedRecords();
     const pending = records.filter(function(r){ return r.status === 'pending'; });
     const scopedAccount = state.emailFilter !== 'all' ? accountByEmail(state.emailFilter) : null;
-    const paused = scopedAccount && scopedAccount.protected === false;
+    const allPaused = state.accounts.length > 0 && protectedAccounts().length === 0;
+    const paused = (scopedAccount && scopedAccount.protected === false) || (!scopedAccount && allPaused);
     $('pageTitle').textContent = VIEW_TITLES[state.view];
     let sub = '';
     if (state.view === 'overview') {
       if (paused) {
-        sub = fullDate() + ' · ' + state.emailFilter + ' · หยุดป้องกัน';
+        sub = fullDate() + ' · ' + (state.emailFilter === 'all' ? 'หยุดรับแจ้งเตือนทั้งหมด' : state.emailFilter + ' · หยุดป้องกัน');
       } else {
         const scopeText = state.emailFilter === 'all' ? '' : ' · ' + state.emailFilter;
         sub = fullDate() + scopeText + ' · ' + (pending.length ? pending.length + ' แจ้งเตือนรอตรวจสอบ' : 'ตรวจสอบครบแล้ว');
       }
     } else if (state.view === 'pending') {
-      if (paused) sub = 'อีเมลนี้หยุดการป้องกันอยู่ · เปิดได้ที่หน้าอีเมลที่ป้องกัน';
+      if (paused) sub = state.emailFilter === 'all' ? 'หยุดรับแจ้งเตือนทั้งหมดอยู่ · เปิดได้ที่หน้าอีเมลที่ป้องกัน' : 'อีเมลนี้หยุดการป้องกันอยู่ · เปิดได้ที่หน้าอีเมลที่ป้องกัน';
       else sub = pending.length ? 'มีแจ้งเตือนรอตรวจสอบ ' + pending.length + ' รายการ' : 'ไม่มีแจ้งเตือนที่ค้างอยู่';
     } else if (state.view === 'history') {
       sub = 'ทั้งหมด ' + records.length + ' รายการ · ตรวจสอบย้อนหลังได้';
@@ -2407,9 +2413,12 @@
     box.value = state.emailFilter;
 
     const current = accountByEmail(state.emailFilter);
+    const allPaused = state.accounts.length > 0 && protectedAccounts().length === 0;
     const paused = current && current.protected === false;
-    $('scopeStatus').textContent = current ? (paused ? 'หยุดป้องกัน' : 'กำลังป้องกัน') : 'ทุกพาร์ทิชัน';
-    $('scopeStatus').className = 'scope-status' + (paused ? ' paused' : '');
+    $('scopeStatus').textContent = current
+      ? (paused ? 'หยุดป้องกัน' : 'กำลังป้องกัน')
+      : (allPaused ? 'หยุดรับทั้งหมด' : 'ทุกพาร์ทิชัน');
+    $('scopeStatus').className = 'scope-status' + (paused || (!current && allPaused) ? ' paused' : '');
     $('scopeStatus').title = current ? current.name : '';
     const records = scopedRecords();
     const pending = records.filter(function(r){ return r.status === 'pending'; }).length;
@@ -2450,9 +2459,21 @@
   }
 
   function renderEmails(){
-    $('emailSummary').textContent = state.accounts.length + ' อีเมล · ' + protectedAccounts().length + ' เปิดป้องกัน';
+    const total = state.accounts.length;
+    const active = protectedAccounts().length;
+    const allPaused = total > 0 && active === 0;
+    const master = $('masterProtection');
+    master.classList.toggle('hidden', total === 0);
+    master.disabled = total === 0;
+    master.className = 'btn ' + (allPaused ? 'btn-ok' : 'btn-bad') + (total === 0 ? ' hidden' : '');
+    master.title = allPaused ? 'เปิดรับแจ้งเตือนจากทุกอีเมล' : 'หยุดรับแจ้งเตือนจากทุกอีเมล';
+    $('masterProtectionLabel').textContent = allPaused ? 'เปิดรับทั้งหมด' : 'หยุดรับทั้งหมด';
+    const use = master.querySelector('use');
+    if (use) use.setAttribute('href', allPaused ? '#icon-bell' : '#icon-bell-off');
+
+    $('emailSummary').textContent = total + ' อีเมล · ' + active + ' เปิดป้องกัน';
     $('emailGrid').innerHTML = state.accounts.map(emailCard).join('');
-    $('emailEmpty').classList.toggle('hidden', state.accounts.length > 0);
+    $('emailEmpty').classList.toggle('hidden', total > 0);
   }
 
   function renderSettings(){
@@ -2791,6 +2812,37 @@
     toast(message, enable ? 'success' : 'info');
   }
 
+  function pauseAllProtection(){
+    if (!state.accounts.length || !protectedAccounts().length) return;
+    const wasAuto = state.settings.auto;
+    state.accounts.forEach(function(account){ account.protected = false; });
+    if (wasAuto) {
+      stopAuto();
+      state.settings.auto = false;
+    }
+    persist();
+    fillEmailSelect();
+    applyDefaultForm();
+    renderAll();
+    toast('หยุดรับแจ้งเตือนจากทุกอีเมลแล้ว' + (wasAuto ? ' · ปิดการจำลองอัตโนมัติ' : ''), 'danger');
+  }
+
+  function resumeAllProtection(){
+    if (!state.accounts.length) return;
+    state.accounts.forEach(function(account){ account.protected = true; });
+    persist();
+    fillEmailSelect();
+    applyDefaultForm();
+    renderAll();
+    toast('เปิดรับแจ้งเตือนจากทุกอีเมลแล้ว', 'success');
+  }
+
+  function toggleAllProtection(){
+    if (!state.accounts.length) return;
+    if (protectedAccounts().length) pauseAllProtection();
+    else resumeAllProtection();
+  }
+
   /* ---------- confirm / overlays ---------- */
   function askConfirm(options){
     return new Promise(function(resolve){
@@ -3058,6 +3110,7 @@
     $('emailModal').addEventListener('click', function(event){
       if (event.target === $('emailModal')) closeEmailModal();
     });
+    $('masterProtection').addEventListener('click', toggleAllProtection);
 
     $('approveAll').addEventListener('click', approveAll);
     $('closeDeny').addEventListener('click', closeDeny);
