@@ -686,7 +686,100 @@
     .stat-foot{font-size:.58rem}
   }
 
-/* ============ v2: login alerts ============ */
+/* ============ v3: email partitions ============ */
+.scope-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:14px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(255,255,255,.025);flex-wrap:wrap;
+}
+.scope-main{display:flex;align-items:center;gap:8px;min-width:0}
+.scope-icon{
+  width:29px;height:29px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(79,140,255,.1);border:1px solid rgba(79,140,255,.2);color:#93c5fd;flex:none;
+}
+.scope-icon .icon{width:15px;height:15px}
+.scope-label{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);font-weight:700;white-space:nowrap}
+.scope-select{
+  appearance:none;background-color:#0b1322;
+  background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);
+  background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  border:1px solid var(--line);border-radius:8px;color:#dbe5f5;font-size:.73rem;
+  padding:7px 29px 7px 10px;outline:none;min-width:190px;max-width:310px;
+}
+.scope-select:focus{border-color:rgba(79,140,255,.55);box-shadow:0 0 0 3px rgba(79,140,255,.1)}
+.scope-status{
+  font-size:.62rem;color:#6ee7b7;background:rgba(52,211,153,.08);
+  border:1px solid rgba(52,211,153,.2);padding:3px 7px;border-radius:999px;white-space:nowrap;
+}
+.scope-actions{display:flex;align-items:center;gap:10px}
+.scope-count{font-size:.64rem;color:var(--muted-2);white-space:nowrap}
+.scope-bar .btn-sm{font-size:.7rem;padding:6px 9px}
+
+.email-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:14px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;
+  background:rgba(255,255,255,.025);
+}
+.email-toolbar h3{margin:0;font-size:.9rem}
+.email-toolbar p{margin:2px 0 0;font-size:.7rem;color:var(--muted)}
+.email-toolbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.email-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.email-card{padding:15px;display:flex;flex-direction:column;gap:11px}
+.email-head{display:flex;align-items:center;gap:10px;min-width:0}
+.email-id{flex:1;min-width:0}
+.email-id strong{display:block;font-size:.82rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.email-id span{
+  display:block;font-size:.65rem;font-family:ui-monospace,Consolas,monospace;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;
+}
+.email-card .avatar{width:36px;height:36px;border-radius:10px;font-size:.76rem}
+.email-card .chip{font-size:.61rem;padding:3px 7px;flex:none}
+.email-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
+  padding:9px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+}
+.email-stat{text-align:center;min-width:0}
+.email-stat strong{display:block;font-size:.95rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.email-stat span{display:block;font-size:.57rem;color:var(--muted-2);white-space:nowrap}
+.email-last{display:flex;align-items:center;gap:5px;font-size:.63rem;color:var(--muted-2);min-height:17px}
+.email-last .icon{width:12px;height:12px}
+.email-actions{display:grid;grid-template-columns:1fr 1.2fr;gap:6px;margin-top:auto}
+.email-actions .btn{font-size:.66rem;padding:7px 6px;line-height:1.25;white-space:normal}
+.email-actions .icon{width:13px;height:13px}
+.email-note{
+  display:flex;align-items:flex-start;gap:7px;margin-top:14px;padding:9px 11px;
+  border:1px dashed rgba(148,163,184,.2);border-radius:9px;
+  font-size:.66rem;line-height:1.5;color:var(--muted-2);
+}
+.email-note .icon{width:13px;height:13px;flex:none;margin-top:1px;color:#fbbf24}
+.email-form-note{
+  display:flex;align-items:flex-start;gap:7px;padding:9px 10px;border-radius:8px;
+  background:rgba(79,140,255,.06);border:1px solid rgba(79,140,255,.16);
+  font-size:.67rem;line-height:1.5;color:#a9c3e8;
+}
+.email-form-note .icon{width:14px;height:14px;flex:none;margin-top:1px;color:#93c5fd}
+.form-field select:disabled{opacity:.55;cursor:not-allowed}
+.danger-link{color:#fda4af;border:0;background:none;font-size:.67rem;font-weight:600;padding:2px 0}
+.danger-link:hover{color:#fecdd3}
+
+@media (max-width:720px){
+  .scope-bar{align-items:stretch;gap:8px}
+  .scope-main{width:100%;flex-wrap:wrap}
+  .scope-select{flex:1;min-width:0;max-width:none}
+  .scope-status{order:5}
+  .scope-actions{width:100%;justify-content:space-between}
+  .email-toolbar{flex-direction:column;align-items:stretch}
+  .email-toolbar-actions{justify-content:space-between}
+  .email-grid{grid-template-columns:1fr}
+  .email-actions{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .scope-label{display:none}
+  .scope-select{font-size:.7rem}
+  .email-toolbar-actions .btn{font-size:.72rem;padding:7px 9px}
+}
+
 .app-icon{
   width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
   font-weight:800;color:#fff;font-size:.78rem;letter-spacing:-.02em;flex:none;
@@ -862,6 +955,7 @@
     <symbol id="icon-device" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
     <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
     <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
     <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M17 6l3 3M14 9l2 2"/></symbol>
     <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M10.3 4.3L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 4.3a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
     <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
@@ -1004,6 +1098,9 @@
       <button type="button" class="nav-item" data-view="history">
         <svg class="icon"><use href="#icon-activity"></use></svg> ประวัติการเข้าสู่ระบบ
       </button>
+      <button type="button" class="nav-item" data-view="emails">
+        <svg class="icon"><use href="#icon-mail"></use></svg> อีเมลที่ป้องกัน
+      </button>
       <button type="button" class="nav-item" data-view="settings">
         <svg class="icon"><use href="#icon-settings"></use></svg> ตั้งค่า
       </button>
@@ -1063,6 +1160,23 @@
     </header>
 
     <main class="content">
+      <div class="scope-bar" id="scopeBar">
+        <div class="scope-main">
+          <span class="scope-icon"><svg class="icon"><use href="#icon-mail"></use></svg></span>
+          <label class="scope-label" for="emailScope">พาร์ทิชันอีเมล</label>
+          <select id="emailScope" class="scope-select" aria-label="เลือกอีเมลที่ต้องการดู">
+            <option value="all">ทุกอีเมล</option>
+          </select>
+          <span class="scope-status" id="scopeStatus">ทุกพาร์ทิชัน</span>
+        </div>
+        <div class="scope-actions">
+          <span class="scope-count" id="scopeCount">0 แจ้งเตือน</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="manage-emails">
+            <svg class="icon"><use href="#icon-settings"></use></svg> จัดการอีเมล
+          </button>
+        </div>
+      </div>
+
       <!-- overview -->
       <section id="view-overview">
         <div class="stats">
@@ -1216,6 +1330,32 @@
         </section>
       </section>
 
+      <!-- emails -->
+      <section id="view-emails" class="hidden">
+        <div class="email-toolbar">
+          <div>
+            <h3>อีเมลที่ป้องกัน</h3>
+            <p>แต่ละอีเมลมีพาร์ทิชันแจ้งเตือนและประวัติแยกจากกัน</p>
+          </div>
+          <div class="email-toolbar-actions">
+            <span class="count-pill" id="emailSummary">0 อีเมล</span>
+            <button type="button" class="btn btn-primary" data-action="add-email">
+              <svg class="icon"><use href="#icon-plus"></use></svg> เพิ่มอีเมล
+            </button>
+          </div>
+        </div>
+        <div class="email-grid" id="emailGrid"></div>
+        <div id="emailEmpty" class="empty hidden">
+          <div class="empty-icon"><svg class="icon"><use href="#icon-mail"></use></svg></div>
+          <strong>ยังไม่มีอีเมลที่ป้องกัน</strong>
+          <span>เพิ่มอีเมลเพื่อเริ่มแยกพาร์ทิชันการแจ้งเตือน</span>
+        </div>
+        <div class="email-note">
+          <svg class="icon"><use href="#icon-alert"></use></svg>
+          <span>การลบอีเมลออกจากการป้องกันจะลบแจ้งเตือนและประวัติทั้งหมดของอีเมลนั้นด้วย</span>
+        </div>
+      </section>
+
       <!-- settings -->
       <section id="view-settings" class="hidden">
         <div class="settings-grid">
@@ -1300,8 +1440,8 @@
         <input type="text" id="fakeName" placeholder="เช่น ณัฐวุฒิ ศรีสมบูรณ์" autocomplete="off">
       </div>
       <div class="form-field">
-        <label for="fakeEmail">อีเมล <span class="req">*</span></label>
-        <input type="email" id="fakeEmail" placeholder="name@demo.mail" autocomplete="off" spellcheck="false">
+        <label for="fakeEmail">อีเมลที่ป้องกัน <span class="req">*</span></label>
+        <select id="fakeEmail"></select>
       </div>
     </div>
 
@@ -1379,6 +1519,43 @@
         <button type="button" class="btn btn-ghost" id="cancelDeny">ยกเลิก</button>
         <button type="submit" class="btn btn-bad">
           <svg class="icon"><use href="#icon-x"></use></svg> ยืนยัน ไม่ใช่ฉัน
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= EMAIL MODAL ================= -->
+<div class="modal-wrap" id="emailModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="emailModalTitle">เพิ่มอีเมลที่ป้องกัน</h3>
+        <p>สร้างพาร์ทิชันใหม่สำหรับอีเมลนี้</p>
+      </div>
+      <button type="button" class="btn-icon" id="closeEmail" aria-label="ปิด">
+        <svg class="icon"><use href="#icon-x"></use></svg>
+      </button>
+    </div>
+    <form id="emailForm" novalidate>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="accountEmail">อีเมล <span class="req">*</span></label>
+          <input type="email" id="accountEmail" placeholder="name@example.com" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="form-field">
+          <label for="accountName">ชื่อเจ้าของบัญชี</label>
+          <input type="text" id="accountName" placeholder="เช่น สมชาย ใจดี" autocomplete="off">
+        </div>
+        <div class="email-form-note">
+          <svg class="icon"><use href="#icon-mail"></use></svg>
+          <span>อีเมลนี้จะแยกแจ้งเตือน ประวัติ และสถิติออกจากอีเมลอื่น</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelEmail">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">
+          <svg class="icon"><use href="#icon-plus"></use></svg> เพิ่มอีเมล
         </button>
       </div>
     </form>
@@ -1481,6 +1658,8 @@
   const state = {
     auth: false,
     records: [],
+    accounts: [],
+    emailFilter: 'all',
     view: 'overview',
     filter: 'all',
     appFilter: 'all',
@@ -1510,6 +1689,13 @@
   }
   function appById(id){
     return APPS.find(function(app){ return app.id === id; }) || APPS[0];
+  }
+  function accountByEmail(email){
+    return state.accounts.find(function(account){ return account.email === email; }) || null;
+  }
+  function scopedRecords(){
+    if (state.emailFilter === 'all') return state.records;
+    return state.records.filter(function(record){ return record.email === state.emailFilter; });
   }
   function appIcon(appOrId, size){
     const app = typeof appOrId === 'string' ? appById(appOrId) : appOrId;
@@ -1582,6 +1768,23 @@
   }
 
   /* ---------- seed ---------- */
+  function buildDefaultAccounts(){
+    const accounts = [];
+    const seen = {};
+    function add(email, name){
+      if (!email || seen[email]) return;
+      seen[email] = true;
+      accounts.push({
+        email: email,
+        name: name || email.split('@')[0],
+        createdAt: new Date().toISOString()
+      });
+    }
+    add(DEFAULT_FORM.email, DEFAULT_FORM.name);
+    ACCOUNTS.forEach(function(account){ add(account.email, account.name); });
+    return accounts;
+  }
+
   function buildSeed(){
     const records = [];
     const plan = [[6,4],[5,4],[4,3],[3,5],[2,4],[1,6],[0,9]];
@@ -1596,8 +1799,12 @@
         k++;
         let when;
         if (daysAgo === 0) {
-          const minutesAgo = i >= 5 ? (9 - i) * 12 : (i + 1) * 55;
-          when = new Date(Date.now() - minutesAgo * 60000);
+          const elapsedToday = Math.max(0, Date.now() - startOfDay());
+          const span = Math.max(5000, Math.min(6 * 60 * 60000, elapsedToday - 15000));
+          const fraction = i >= 5
+            ? (0.05 + (8 - i) * 0.07)
+            : (0.55 + i * 0.08);
+          when = new Date(Date.now() - Math.round(span * fraction));
         } else {
           when = new Date();
           when.setHours(0,0,0,0);
@@ -1645,7 +1852,11 @@
 
   function persist(){
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({records:state.records, settings:state.settings}));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        records: state.records,
+        accounts: state.accounts,
+        settings: state.settings
+      }));
     } catch (err) {}
   }
 
@@ -1655,14 +1866,31 @@
     if (saved && Array.isArray(saved.records)) {
       state.records = saved.records;
       state.settings = Object.assign({auto:false, notify:true}, saved.settings || {});
+      state.accounts = Array.isArray(saved.accounts) ? saved.accounts : buildDefaultAccounts();
+      if (!Array.isArray(saved.accounts)) persist();
     } else {
+      state.accounts = buildDefaultAccounts();
       state.records = buildSeed();
       persist();
     }
+
+    // Keep a partition for every email that already has history.
+    state.records.forEach(function(record){
+      if (!accountByEmail(record.email)) {
+        state.accounts.push({
+          email: record.email,
+          name: record.name || record.email.split('@')[0],
+          createdAt: new Date().toISOString()
+        });
+      }
+    });
+    persist();
   }
 
-  function makeRandomRecord(){
-    const account = pick(ACCOUNTS);
+  function makeRandomRecord(preferredEmail){
+    if (!state.accounts.length) return null;
+    const account = preferredEmail ? accountByEmail(preferredEmail) : pick(state.accounts);
+    if (!account) return null;
     const app = pick(APPS);
     return {
       id: uid(),
@@ -1738,6 +1966,7 @@
     stopAuto();
     closeDrawer();
     closeDeny();
+    closeEmailModal();
     finishConfirm(false);
     closeNotif();
     closeSidebar();
@@ -1798,6 +2027,7 @@
     overview:'ภาพรวมการแจ้งเตือน',
     pending:'รอตรวจสอบ',
     history:'ประวัติการเข้าสู่ระบบ',
+    emails:'อีเมลที่ป้องกัน',
     settings:'ตั้งค่า'
   };
 
@@ -1807,9 +2037,10 @@
     qsa('.nav-item').forEach(function(btn){
       btn.classList.toggle('active', btn.dataset.view === view);
     });
-    ['overview','pending','history','settings'].forEach(function(name){
+    ['overview','pending','history','emails','settings'].forEach(function(name){
       $('view-' + name).classList.toggle('hidden', name !== view);
     });
+    $('scopeBar').classList.toggle('hidden', view === 'emails' || view === 'settings');
     closeNotif();
     closeSidebar();
     renderAll();
@@ -1817,15 +2048,19 @@
   }
 
   function updateHeader(){
-    const pending = state.records.filter(function(r){ return r.status === 'pending'; });
+    const records = scopedRecords();
+    const pending = records.filter(function(r){ return r.status === 'pending'; });
     $('pageTitle').textContent = VIEW_TITLES[state.view];
     let sub = '';
     if (state.view === 'overview') {
-      sub = fullDate() + ' · ' + (pending.length ? pending.length + ' แจ้งเตือนรอตรวจสอบ' : 'ตรวจสอบครบแล้ว');
+      const scopeText = state.emailFilter === 'all' ? '' : ' · ' + state.emailFilter;
+      sub = fullDate() + scopeText + ' · ' + (pending.length ? pending.length + ' แจ้งเตือนรอตรวจสอบ' : 'ตรวจสอบครบแล้ว');
     } else if (state.view === 'pending') {
       sub = pending.length ? 'มีแจ้งเตือนรอตรวจสอบ ' + pending.length + ' รายการ' : 'ไม่มีแจ้งเตือนที่ค้างอยู่';
     } else if (state.view === 'history') {
-      sub = 'ทั้งหมด ' + state.records.length + ' รายการ · ตรวจสอบย้อนหลังได้';
+      sub = 'ทั้งหมด ' + records.length + ' รายการ · ตรวจสอบย้อนหลังได้';
+    } else if (state.view === 'emails') {
+      sub = 'แยกพาร์ทิชันการแจ้งเตือนตามอีเมล';
     } else {
       sub = 'จัดการข้อมูลตัวอย่างและการจำลอง';
     }
@@ -1847,9 +2082,10 @@
   }
 
   function renderStats(){
-    const today = state.records.filter(function(r){ return isToday(r.time); });
-    const yesterday = state.records.filter(function(r){ return isYesterday(r.time); });
-    const pending = state.records.filter(function(r){ return r.status === 'pending'; });
+    const records = scopedRecords();
+    const today = records.filter(function(r){ return isToday(r.time); });
+    const yesterday = records.filter(function(r){ return isYesterday(r.time); });
+    const pending = records.filter(function(r){ return r.status === 'pending'; });
     const approvedToday = today.filter(function(r){ return r.status === 'approved'; }).length;
     const deniedToday = today.filter(function(r){ return r.status === 'denied'; }).length;
     const approvedYes = yesterday.filter(function(r){ return r.status === 'approved'; }).length;
@@ -1884,7 +2120,7 @@
       days.push(d);
     }
     const data = days.map(function(day){
-      const onDay = state.records.filter(function(r){ return isSameDay(r.time, day); });
+      const onDay = scopedRecords().filter(function(r){ return isSameDay(r.time, day); });
       return {
         day: day,
         approved: onDay.filter(function(r){ return r.status === 'approved'; }).length,
@@ -2014,16 +2250,17 @@
 
   /* ---------- renders ---------- */
   function renderAlertFeed(){
-    const records = sortNewest(state.records).slice(0, 3);
+    const records = sortNewest(scopedRecords()).slice(0, 3);
     $('alertFeed').innerHTML = records.map(alertCard).join('');
     $('feedEmpty').classList.toggle('hidden', records.length > 0);
-    $('feedSub').textContent = state.records.length
-      ? 'แสดง ' + records.length + ' จาก ' + state.records.length + ' รายการ'
+    const total = scopedRecords().length;
+    $('feedSub').textContent = total
+      ? 'แสดง ' + records.length + ' จาก ' + total + ' รายการ'
       : 'ความเคลื่อนไหวล่าสุดของบัญชี';
   }
 
   function renderQueue(){
-    const allPending = state.records.filter(function(r){ return r.status === 'pending'; });
+    const allPending = scopedRecords().filter(function(r){ return r.status === 'pending'; });
     const pending = sortNewest(allPending).slice(0, 3);
     $('queueCount').textContent = allPending.length;
     const box = $('queueList');
@@ -2039,7 +2276,7 @@
   }
 
   function renderAppSummary(){
-    const today = state.records.filter(function(r){ return isToday(r.time); });
+    const today = scopedRecords().filter(function(r){ return isToday(r.time); });
     const counts = APPS.map(function(app){
       return {app:app, count:today.filter(function(r){ return r.app === app.id; }).length};
     }).filter(function(item){ return item.count > 0; }).sort(function(a,b){ return b.count - a.count; }).slice(0, 5);
@@ -2063,7 +2300,7 @@
 
   function filteredHistory(){
     const term = state.search.trim().toLowerCase();
-    return sortNewest(state.records).filter(function(r){
+    return sortNewest(scopedRecords()).filter(function(r){
       if (state.filter !== 'all' && r.status !== state.filter) return false;
       if (state.appFilter !== 'all' && r.app !== state.appFilter) return false;
       if (!term) return true;
@@ -2090,7 +2327,7 @@
   }
 
   function renderPending(){
-    const pending = sortNewest(state.records.filter(function(r){ return r.status === 'pending'; }));
+    const pending = sortNewest(scopedRecords().filter(function(r){ return r.status === 'pending'; }));
     $('pendingGrid').innerHTML = pending.map(alertCard).join('');
     $('pendingEmpty').classList.toggle('hidden', pending.length > 0);
     $('pendingCountLabel').textContent = pending.length;
@@ -2098,7 +2335,7 @@
   }
 
   function renderBadges(){
-    const pending = state.records.filter(function(r){ return r.status === 'pending'; });
+    const pending = scopedRecords().filter(function(r){ return r.status === 'pending'; });
     const nav = $('navPending');
     nav.textContent = pending.length;
     nav.classList.toggle('hidden', pending.length === 0);
@@ -2107,7 +2344,7 @@
   }
 
   function renderNotifs(){
-    const pending = sortNewest(state.records.filter(function(r){ return r.status === 'pending'; })).slice(0, 4);
+    const pending = sortNewest(scopedRecords().filter(function(r){ return r.status === 'pending'; })).slice(0, 4);
     const box = $('notifList');
     if (!pending.length) {
       box.innerHTML = '<div class="notif-empty">ไม่มีแจ้งเตือนที่รอตรวจสอบ</div>';
@@ -2121,6 +2358,59 @@
         '<span class="chip pending" style="padding:2px 7px;font-size:.6rem">รอ</span>' +
       '</button>';
     }).join('');
+  }
+
+  function renderEmailScope(){
+    if (state.emailFilter !== 'all' && !accountByEmail(state.emailFilter)) state.emailFilter = 'all';
+    const box = $('emailScope');
+    const options = ['<option value="all">ทุกอีเมล (' + state.records.length + ')</option>'];
+    state.accounts.forEach(function(account){
+      const count = state.records.filter(function(r){ return r.email === account.email; }).length;
+      options.push('<option value="' + esc(account.email) + '">' + esc(account.email) + ' (' + count + ')</option>');
+    });
+    box.innerHTML = options.join('');
+    box.value = state.emailFilter;
+
+    const current = accountByEmail(state.emailFilter);
+    $('scopeStatus').textContent = current ? 'กำลังป้องกัน' : 'ทุกพาร์ทิชัน';
+    $('scopeStatus').title = current ? current.name : '';
+    const records = scopedRecords();
+    const pending = records.filter(function(r){ return r.status === 'pending'; }).length;
+    $('scopeCount').textContent = records.length + ' แจ้งเตือน · ' + pending + ' รอตรวจสอบ';
+  }
+
+  function emailCard(account){
+    const records = state.records.filter(function(r){ return r.email === account.email; });
+    const today = records.filter(function(r){ return isToday(r.time); });
+    const pending = records.filter(function(r){ return r.status === 'pending'; });
+    const denied = records.filter(function(r){ return r.status === 'denied'; });
+    const latest = sortNewest(records)[0];
+    return '<article class="email-card card">' +
+      '<div class="email-head">' + avatar(account.name) +
+        '<div class="email-id"><strong>' + esc(account.name) + '</strong><span>' + esc(account.email) + '</span></div>' +
+        '<span class="chip approved"><i class="chip-dot"></i>กำลังป้องกัน</span>' +
+      '</div>' +
+      '<div class="email-stats">' +
+        '<div class="email-stat"><strong>' + today.length + '</strong><span>วันนี้</span></div>' +
+        '<div class="email-stat"><strong>' + pending.length + '</strong><span>รอตรวจสอบ</span></div>' +
+        '<div class="email-stat"><strong>' + denied.length + '</strong><span>ไม่ใช่ฉัน</span></div>' +
+      '</div>' +
+      '<div class="email-last">' + ICON('clock') +
+        (latest ? 'เข้าสู่ระบบล่าสุด ' + esc(relative(latest.time)) : 'ยังไม่มีการเข้าสู่ระบบ') +
+      '</div>' +
+      '<div class="email-actions">' +
+        '<button type="button" class="btn btn-ghost" data-action="scope-email" data-email="' + esc(account.email) + '">' +
+          ICON('activity') + ' ดูอีเมลนี้</button>' +
+        '<button type="button" class="btn btn-bad" data-action="delete-email" data-email="' + esc(account.email) + '" title="ลบออกจากการป้องกัน">' +
+          ICON('trash') + ' ลบออกจากการป้องกัน</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderEmails(){
+    $('emailSummary').textContent = state.accounts.length + ' อีเมล · ' + state.records.length + ' แจ้งเตือน';
+    $('emailGrid').innerHTML = state.accounts.map(emailCard).join('');
+    $('emailEmpty').classList.toggle('hidden', state.accounts.length > 0);
   }
 
   function renderSettings(){
@@ -2140,6 +2430,8 @@
     renderHistory();
     renderBadges();
     renderNotifs();
+    renderEmailScope();
+    renderEmails();
     renderSettings();
   }
 
@@ -2215,7 +2507,7 @@
   }
 
   function approveAll(){
-    const pending = state.records.filter(function(r){ return r.status === 'pending'; });
+    const pending = scopedRecords().filter(function(r){ return r.status === 'pending'; });
     if (!pending.length) return;
     askConfirm({
       title:'ยืนยันทั้งหมด ' + pending.length + ' รายการ?',
@@ -2254,8 +2546,29 @@
     }).join('');
   }
 
+  function fillEmailSelect(){
+    const select = $('fakeEmail');
+    const previous = select.value;
+    if (!state.accounts.length) {
+      select.innerHTML = '<option value="">ยังไม่มีอีเมลที่ป้องกัน</option>';
+      select.disabled = true;
+      return;
+    }
+    select.disabled = false;
+    select.innerHTML = state.accounts.map(function(account){
+      return '<option value="' + esc(account.email) + '">' + esc(account.email) + '</option>';
+    }).join('');
+    if (accountByEmail(previous)) select.value = previous;
+    else if (accountByEmail(DEFAULT_FORM.email)) select.value = DEFAULT_FORM.email;
+    else select.value = state.accounts[0].email;
+  }
+
   function randomizeForm(){
-    const account = pick(ACCOUNTS);
+    if (!state.accounts.length) {
+      fillEmailSelect();
+      return;
+    }
+    const account = pick(state.accounts);
     $('fakeName').value = account.name;
     $('fakeEmail').value = account.email;
     $('fakeApp').value = pick(APPS).id;
@@ -2266,8 +2579,9 @@
   }
 
   function applyDefaultForm(){
-    $('fakeName').value = DEFAULT_FORM.name;
-    $('fakeEmail').value = DEFAULT_FORM.email;
+    const account = accountByEmail(DEFAULT_FORM.email) || state.accounts[0] || null;
+    $('fakeName').value = account ? account.name : '';
+    $('fakeEmail').value = account ? account.email : '';
     $('fakeApp').value = DEFAULT_FORM.app;
     $('fakeDevice').value = DEFAULT_FORM.device;
     $('fakeBrowser').value = DEFAULT_FORM.browser;
@@ -2276,6 +2590,12 @@
   }
 
   function openDrawer(){
+    if (!state.accounts.length) {
+      toast('ยังไม่มีอีเมลที่ป้องกัน กรุณาเพิ่มอีเมลก่อน', 'danger');
+      setView('emails');
+      openEmailModal();
+      return;
+    }
     state.lastFocus = document.activeElement;
     if (!$('fakeName').value.trim()) applyDefaultForm();
     $('injectDrawer').classList.add('open');
@@ -2295,14 +2615,17 @@
     event.preventDefault();
     const name = $('fakeName').value.trim();
     const email = $('fakeEmail').value.trim();
+    const account = accountByEmail(email);
+    if (!account) {
+      toast('กรุณาเพิ่มอีเมลที่ต้องการป้องกันก่อน', 'danger');
+      closeDrawer();
+      setView('emails');
+      openEmailModal();
+      return;
+    }
     if (!name) {
       toast('กรุณากรอกชื่อบัญชี', 'danger');
       $('fakeName').focus();
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast('กรุณากรอกอีเมลให้ถูกต้อง', 'danger');
-      $('fakeEmail').focus();
       return;
     }
     const app = appById($('fakeApp').value);
@@ -2323,11 +2646,80 @@
       denyReason: ''
     };
     state.records.unshift(record);
+    state.emailFilter = email;
     persist();
     closeDrawer();
     setView('pending');
     toast('เพิ่มแจ้งเตือน ' + app.name + ' ของ ' + name + ' แล้ว', 'info');
     applyDefaultForm();
+  }
+
+  /* ---------- email partitions ---------- */
+  function openEmailModal(){
+    state.lastFocus = document.activeElement;
+    $('emailForm').reset();
+    $('emailModal').classList.add('open');
+    syncLock();
+    setTimeout(function(){ $('accountEmail').focus(); }, 60);
+  }
+
+  function closeEmailModal(){
+    $('emailModal').classList.remove('open');
+    syncLock();
+    restoreFocus();
+  }
+
+  function submitEmailForm(event){
+    event.preventDefault();
+    const email = $('accountEmail').value.trim().toLowerCase();
+    const name = $('accountName').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast('กรุณากรอกอีเมลให้ถูกต้อง', 'danger');
+      $('accountEmail').focus();
+      return;
+    }
+    if (state.accounts.some(function(account){ return account.email.toLowerCase() === email; })) {
+      toast('อีเมลนี้ถูกเพิ่มไว้แล้ว', 'danger');
+      $('accountEmail').focus();
+      return;
+    }
+    const account = {
+      email: email,
+      name: name || email.split('@')[0],
+      createdAt: new Date().toISOString()
+    };
+    state.accounts.unshift(account);
+    state.emailFilter = email;
+    persist();
+    fillEmailSelect();
+    $('fakeEmail').value = email;
+    $('fakeName').value = account.name;
+    closeEmailModal();
+    setView('emails');
+    toast('เพิ่มอีเมล ' + email + ' เข้าพาร์ทิชันแล้ว', 'success');
+  }
+
+  function deleteEmail(email){
+    const account = accountByEmail(email);
+    if (!account) return;
+    const count = state.records.filter(function(record){ return record.email === email; }).length;
+    askConfirm({
+      title:'ลบอีเมลออกจากการป้องกัน?',
+      text:'อีเมล ' + email + ' และแจ้งเตือน ' + count + ' รายการของอีเมลนี้จะถูกลบถาวร',
+      okText:'ลบออกจากการป้องกัน',
+      tone:'danger'
+    }).then(function(ok){
+      if (!ok) return;
+      const wasSelected = $('fakeEmail').value === email;
+      state.accounts = state.accounts.filter(function(item){ return item.email !== email; });
+      state.records = state.records.filter(function(record){ return record.email !== email; });
+      if (state.emailFilter === email) state.emailFilter = 'all';
+      persist();
+      fillEmailSelect();
+      if (wasSelected || !$('fakeEmail').value) applyDefaultForm();
+      renderAll();
+      toast('ลบ ' + email + ' ออกจากการป้องกันแล้ว', 'danger');
+    });
   }
 
   /* ---------- confirm / overlays ---------- */
@@ -2400,7 +2792,16 @@
   function startAuto(){
     if (state.autoTimer) return;
     state.autoTimer = setInterval(function(){
-      const record = makeRandomRecord();
+      const scoped = state.emailFilter !== 'all' ? state.emailFilter : null;
+      const record = makeRandomRecord(scoped);
+      if (!record) {
+        stopAuto();
+        state.settings.auto = false;
+        persist();
+        renderSettings();
+        toast('ไม่มีอีเมลที่ป้องกันอยู่ จึงหยุดการจำลองอัตโนมัติ', 'danger');
+        return;
+      }
       const app = appById(record.app);
       state.records.unshift(record);
       persist();
@@ -2417,6 +2818,12 @@
   }
 
   function setAuto(enabled){
+    if (enabled && !state.accounts.length) {
+      toast('กรุณาเพิ่มอีเมลที่ป้องกันก่อนเปิดการจำลอง', 'danger');
+      setView('emails');
+      openEmailModal();
+      return;
+    }
     state.settings.auto = enabled;
     persist();
     renderSettings();
@@ -2444,12 +2851,16 @@
       tone:'normal'
     }).then(function(ok){
       if (!ok) return;
+      state.accounts = buildDefaultAccounts();
+      state.emailFilter = 'all';
       state.records = buildSeed();
       state.filter = 'all';
       state.appFilter = 'all';
       state.search = '';
       $('historySearch').value = '';
       state.historyLimit = 10;
+      fillEmailSelect();
+      applyDefaultForm();
       persist();
       renderAll();
       toast('รีเซ็ตข้อมูลตัวอย่างเรียบร้อยแล้ว', 'success');
@@ -2465,6 +2876,7 @@
     }).then(function(ok){
       if (!ok) return;
       state.records = [];
+      state.emailFilter = 'all';
       state.filter = 'all';
       state.appFilter = 'all';
       state.search = '';
@@ -2555,6 +2967,21 @@
     $('closeDrawer').addEventListener('click', closeDrawer);
     $('randomizeBtn').addEventListener('click', randomizeForm);
     $('injectForm').addEventListener('submit', submitInject);
+    $('fakeEmail').addEventListener('change', function(event){
+      const account = accountByEmail(event.target.value);
+      if (account) $('fakeName').value = account.name;
+    });
+
+    $('emailScope').addEventListener('change', function(event){
+      state.emailFilter = event.target.value;
+      renderAll();
+    });
+    $('closeEmail').addEventListener('click', closeEmailModal);
+    $('cancelEmail').addEventListener('click', closeEmailModal);
+    $('emailForm').addEventListener('submit', submitEmailForm);
+    $('emailModal').addEventListener('click', function(event){
+      if (event.target === $('emailModal')) closeEmailModal();
+    });
 
     $('approveAll').addEventListener('click', approveAll);
     $('closeDeny').addEventListener('click', closeDeny);
@@ -2610,6 +3037,13 @@
       else if (action === 'logout') leaveApp();
       else if (action === 'reset-demo') resetDemo();
       else if (action === 'clear-data') clearData();
+      else if (action === 'manage-emails') setView('emails');
+      else if (action === 'add-email') openEmailModal();
+      else if (action === 'delete-email') deleteEmail(target.dataset.email);
+      else if (action === 'scope-email') {
+        state.emailFilter = target.dataset.email;
+        setView('overview');
+      }
       else if (action === 'filter-app') {
         state.appFilter = target.dataset.app;
         state.filter = 'all';
@@ -2626,6 +3060,7 @@
       if (event.key !== 'Escape') return;
       if ($('injectDrawer').classList.contains('open')) { closeDrawer(); return; }
       if ($('denyModal').classList.contains('open')) { closeDeny(); return; }
+      if ($('emailModal').classList.contains('open')) { closeEmailModal(); return; }
       if ($('confirmModal').classList.contains('open')) { finishConfirm(false); return; }
       if (!$('notifPanel').classList.contains('hidden')) { closeNotif(); return; }
       closeSidebar();
@@ -2644,6 +3079,7 @@
     fillSelect('fakeBrowser', BROWSERS);
     fillSelect('fakeLocation', LOCATIONS);
     fillSelect('fakeMethod', METHODS);
+    fillEmailSelect();
     applyDefaultForm();
     bind();
     tickClock();
