@@ -782,6 +782,15 @@
   box-shadow:0 0 0 2px rgba(79,140,255,.08);
 }
 .app-pick input:focus-visible + .app-pick-inner{outline:2px solid rgba(79,140,255,.6);outline-offset:1px}
+.custom-app-toggle{margin-top:8px;font-size:.7rem;padding:6px 9px}
+.custom-app-form{
+  margin-top:9px;padding:10px;border:1px dashed rgba(148,163,184,.25);border-radius:9px;
+  background:rgba(255,255,255,.02);
+}
+.custom-app-form .form-field{margin-bottom:8px}
+.custom-app-actions{display:flex;gap:6px;align-items:center}
+.custom-app-actions .btn{font-size:.7rem;padding:7px 10px}
+.app-logo-img{object-fit:contain;border-radius:4px}
 #emailModal .modal-body{max-height:calc(100vh - 235px);overflow-y:auto}
 .email-note{
   display:flex;align-items:flex-start;gap:7px;margin-top:14px;padding:9px 11px;
@@ -1601,6 +1610,26 @@
           <label>แอปที่ผูกกับอีเมลนี้ <span class="req">*</span></label>
           <div class="app-picker" id="accountApps"></div>
           <p class="form-hint" style="margin:6px 0 0">เลือกอย่างน้อย 1 แอป ระบบจะแสดงโลโก้แอปนั้นบนอีเมล</p>
+          <button type="button" class="btn btn-ghost btn-sm custom-app-toggle" id="showCustomApp">
+            <svg class="icon"><use href="#icon-plus"></use></svg> แอปอื่น (พิมพ์เอง)
+          </button>
+          <div class="custom-app-form hidden" id="customAppForm">
+            <div class="form-field">
+              <label for="customAppName">ชื่อแอป <span class="req">*</span></label>
+              <input type="text" id="customAppName" placeholder="เช่น Threads, Discord, แอปขององค์กร" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label for="customAppDomain">เว็บไซต์ (ใช้ดึงโลโก้)</label>
+              <input type="text" id="customAppDomain" placeholder="เช่น threads.net (ไม่บังคับ)" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="custom-app-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="saveCustomApp">
+                <svg class="icon"><use href="#icon-plus"></use></svg> เพิ่มแอปนี้
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="cancelCustomApp">ยกเลิก</button>
+            </div>
+            <p class="form-hint" style="margin:7px 0 0">ถ้าใส่เว็บไซต์ ระบบจะดึงโลโก้จากเว็บนั้น ถ้าไม่พบจะใช้ตัวอักษรย่อแทน</p>
+          </div>
         </div>
         <div class="email-form-note">
           <svg class="icon"><use href="#icon-mail"></use></svg>
@@ -1729,6 +1758,7 @@ const APP_LOGOS = {
     auth: false,
     records: [],
     accounts: [],
+    customApps: [],
     emailFilter: 'all',
     view: 'overview',
     filter: 'all',
@@ -1757,8 +1787,11 @@ const APP_LOGOS = {
   function uid(){
     return 'login_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7);
   }
+  function allApps(){
+    return APPS.concat(state.customApps);
+  }
   function appById(id){
-    return APPS.find(function(app){ return app.id === id; }) || APPS[0];
+    return allApps().find(function(app){ return app.id === id; }) || APPS[0];
   }
   function accountByEmail(email){
     return state.accounts.find(function(account){ return account.email === email; }) || null;
@@ -1772,6 +1805,9 @@ const APP_LOGOS = {
   }
   function appLogoMarkup(appOrId){
     const app = typeof appOrId === 'string' ? appById(appOrId) : appOrId;
+    if (app.logoUrl) {
+      return '<img class="app-logo app-logo-img" src="' + esc(app.logoUrl) + '" alt="" loading="lazy" data-fallback="' + esc(app.short) + '" onerror="this.parentNode.textContent=this.dataset.fallback">';
+    }
     const mark = APP_LOGOS[app.id];
     if (!mark) return esc(app.short);
     const viewBox = app.id === 'microsoft' ? '0 0 23 23' : '0 0 24 24';
@@ -1871,7 +1907,7 @@ const APP_LOGOS = {
     if (!Array.isArray(ids)) return [];
     const out = [];
     ids.forEach(function(id){
-      if (APPS.some(function(app){ return app.id === id; }) && out.indexOf(id) === -1) out.push(id);
+      if (allApps().some(function(app){ return app.id === id; }) && out.indexOf(id) === -1) out.push(id);
     });
     return out;
   }
@@ -1888,6 +1924,73 @@ const APP_LOGOS = {
       if (!apps.length) apps = [DEFAULT_FORM.app];
       account.apps = apps;
     });
+  }
+
+  const CUSTOM_PALETTE = [
+    ['#4f8cff','#22d3ee'], ['#8b5cf6','#ec4899'], ['#f59e0b','#ef4444'],
+    ['#10b981','#14b8a6'], ['#6366f1','#06b6d4'], ['#f43f5e','#fb923c'],
+    ['#0ea5e9','#818cf8'], ['#84cc16','#14b8a6']
+  ];
+  function colorPairFor(name){
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+    return CUSTOM_PALETTE[hash % CUSTOM_PALETTE.length];
+  }
+  function shortName(name){
+    const chars = Array.from(String(name || '')).filter(function(ch){ return /[A-Za-z0-9\u0E00-\u0E7F]/.test(ch); });
+    return (chars.slice(0,2).join('') || '?').toUpperCase();
+  }
+  function extractDomain(value){
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+    try {
+      const url = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+      return url.hostname.replace(/^www\./i, '').toLowerCase();
+    } catch (err) {
+      return '';
+    }
+  }
+  function safeLogoUrl(value){
+    const url = String(value || '').trim();
+    if (/^https?:\/\//i.test(url) || /^data:image\//i.test(url)) return url;
+    return '';
+  }
+  function normalizeCustomApps(list){
+    const out = [];
+    const seen = {};
+    (Array.isArray(list) ? list : []).forEach(function(item){
+      if (!item || !item.name || !item.id) return;
+      const id = String(item.id);
+      if (APPS.some(function(app){ return app.id === id; }) || seen[id]) return;
+      seen[id] = true;
+      const name = String(item.name).slice(0, 40);
+      const pair = colorPairFor(name);
+      out.push({
+        id: id,
+        name: name,
+        short: shortName(name),
+        from: item.from || pair[0],
+        to: item.to || pair[1],
+        barFrom: item.barFrom || item.from || pair[0],
+        barTo: item.barTo || item.to || pair[1],
+        logoUrl: safeLogoUrl(item.logoUrl || ''),
+        domain: String(item.domain || ''),
+        custom: true
+      });
+    });
+    return out;
+  }
+  function makeCustomAppId(name){
+    const base = String(name || '').toLowerCase()
+      .replace(/[^a-z0-9\u0E00-\u0E7F]+/g, '-')
+      .replace(/^-+|-+$/g, '').slice(0, 22) || 'app';
+    let id = 'custom_' + base;
+    let n = 1;
+    while (allApps().some(function(app){ return app.id === id; })) {
+      n++;
+      id = 'custom_' + base + '_' + n;
+    }
+    return id;
   }
 
   function buildSeed(){
@@ -1960,6 +2063,7 @@ const APP_LOGOS = {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         records: state.records,
         accounts: state.accounts,
+        customApps: state.customApps,
         settings: state.settings
       }));
     } catch (err) {}
@@ -1971,9 +2075,11 @@ const APP_LOGOS = {
     if (saved && Array.isArray(saved.records)) {
       state.records = saved.records;
       state.settings = Object.assign({auto:false, notify:true}, saved.settings || {});
+      state.customApps = normalizeCustomApps(saved.customApps);
       state.accounts = Array.isArray(saved.accounts) ? saved.accounts : buildDefaultAccounts();
       if (!Array.isArray(saved.accounts)) persist();
     } else {
+      state.customApps = [];
       state.accounts = buildDefaultAccounts();
       state.records = buildSeed();
       persist();
@@ -2402,7 +2508,7 @@ const APP_LOGOS = {
 
   function renderAppSummary(){
     const today = scopedRecords().filter(function(r){ return isToday(r.time); });
-    const counts = APPS.map(function(app){
+    const counts = allApps().map(function(app){
       return {app:app, count:today.filter(function(r){ return r.app === app.id; }).length};
     }).filter(function(item){ return item.count > 0; }).sort(function(a,b){ return b.count - a.count; }).slice(0, 5);
 
@@ -2707,19 +2813,59 @@ const APP_LOGOS = {
 
   function fillApps(){
     const filter = $('appFilter');
-    filter.innerHTML = '<option value="all">ทุกแอป</option>' + APPS.map(function(app){
+    filter.innerHTML = '<option value="all">ทุกแอป</option>' + allApps().map(function(app){
       return '<option value="' + esc(app.id) + '">' + esc(app.name) + '</option>';
     }).join('');
   }
 
-  function fillAccountAppPicker(){
-    $('accountApps').innerHTML = APPS.map(function(app){
-      const checked = app.id === DEFAULT_FORM.app ? ' checked' : '';
+  function fillAccountAppPicker(selectedIds){
+    const selected = Array.isArray(selectedIds) ? selectedIds : [DEFAULT_FORM.app];
+    $('accountApps').innerHTML = allApps().map(function(app){
+      const checked = selected.indexOf(app.id) !== -1 ? ' checked' : '';
       return '<label class="app-pick">' +
         '<input type="checkbox" name="accountApps" value="' + esc(app.id) + '"' + checked + '>' +
         '<span class="app-pick-inner">' + appIcon(app, 'xs') + '<span class="app-pick-name">' + esc(app.name) + '</span></span>' +
       '</label>';
     }).join('');
+  }
+
+  function addCustomApp(){
+    const name = $('customAppName').value.trim();
+    if (!name) {
+      toast('กรุณากรอกชื่อแอป', 'danger');
+      $('customAppName').focus();
+      return;
+    }
+    if (allApps().some(function(app){ return app.name.toLowerCase() === name.toLowerCase(); })) {
+      toast('มีแอปชื่อนี้อยู่แล้ว', 'danger');
+      $('customAppName').focus();
+      return;
+    }
+    const domain = extractDomain($('customAppDomain').value);
+    const pair = colorPairFor(name);
+    const app = {
+      id: makeCustomAppId(name),
+      name: name.slice(0, 40),
+      short: shortName(name),
+      from: pair[0],
+      to: pair[1],
+      barFrom: pair[0],
+      barTo: pair[1],
+      logoUrl: domain ? 'https://www.google.com/s2/favicons?sz=128&domain=' + encodeURIComponent(domain) : '',
+      domain: domain,
+      custom: true
+    };
+    const selected = qsa('#accountApps input:checked').map(function(input){ return input.value; });
+    state.customApps.push(app);
+    selected.push(app.id);
+    persist();
+    fillAccountAppPicker(selected);
+    fillApps();
+    renderAll();
+    $('customAppName').value = '';
+    $('customAppDomain').value = '';
+    $('customAppForm').classList.add('hidden');
+    toast('เพิ่มแอป ' + app.name + ' แล้ว' + (domain ? ' · ดึงโลโก้จาก ' + domain : ''), 'success');
   }
 
   function accountApps(account){
@@ -2874,6 +3020,7 @@ const APP_LOGOS = {
   function openEmailModal(){
     state.lastFocus = document.activeElement;
     $('emailForm').reset();
+    $('customAppForm').classList.add('hidden');
     fillAccountAppPicker();
     $('emailModal').classList.add('open');
     syncLock();
@@ -3240,6 +3387,24 @@ const APP_LOGOS = {
     $('emailForm').addEventListener('submit', submitEmailForm);
     $('emailModal').addEventListener('click', function(event){
       if (event.target === $('emailModal')) closeEmailModal();
+    });
+    $('showCustomApp').addEventListener('click', function(){
+      $('customAppForm').classList.remove('hidden');
+      $('customAppName').focus();
+    });
+    $('cancelCustomApp').addEventListener('click', function(){
+      $('customAppForm').classList.add('hidden');
+      $('customAppName').value = '';
+      $('customAppDomain').value = '';
+    });
+    $('saveCustomApp').addEventListener('click', addCustomApp);
+    ['customAppName','customAppDomain'].forEach(function(id){
+      $(id).addEventListener('keydown', function(event){
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          addCustomApp();
+        }
+      });
     });
 
     $('approveAll').addEventListener('click', approveAll);
