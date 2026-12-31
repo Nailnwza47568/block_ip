@@ -1153,13 +1153,13 @@
   .sidebar-brand .logo-mark{box-shadow:none}
   .brand-name{color:#1f2328;font-weight:600}
   .brand-name span{color:#59636e}
-  .eyebrow{background:#f6f8fa;border-color:#d0d7de;color:#59636e}
+  .eyebrow{background:none;border:0;padding:0;border-radius:0;color:#59636e;font-weight:500;margin-bottom:20px}
   .live-dot{background:#1a7f37;box-shadow:none;animation:none}
   .hero h1{color:#1f2328;font-weight:600;letter-spacing:-.03em}
   .hero .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:#1f2328}
   .hero>p{color:#59636e}
   .feature-list li{color:#1f2328}
-  .feature-list .fi{background:#dafbe1;color:#1a7f37;border-color:#aceebb;border-radius:6px}
+  .feature-list .fi{width:20px;height:20px;background:transparent;color:#59636e;border:0;border-radius:0}
   .login-preview{background:#ffffff;border-color:#d0d7de;box-shadow:0 1px 3px rgba(31,35,40,.12);backdrop-filter:none;transform:none;border-radius:6px}
   .preview-head{color:#59636e}
   .win-dots i{background:#d0d7de}
@@ -1169,7 +1169,7 @@
   .fake-btn{border-radius:6px}
   .fake-btn.ok{background:#1f883d;border-color:rgba(31,35,40,.15);color:#fff}
   .fake-btn.bad{background:#f6f8fa;border-color:#d0d7de;color:#cf222e}
-  .floating-badge{background:#ffffff;border-color:#d0d7de;box-shadow:0 1px 3px rgba(31,35,40,.12);color:#59636e;transform:none;border-radius:6px}
+  .floating-badge{display:none}
   .floating-badge .dot{background:#1a7f37;box-shadow:none}
   .brand-foot{color:#6e7781}
   .login-panel{background:#f6f8fa}
@@ -1193,9 +1193,9 @@
   .spinner{border-color:rgba(255,255,255,.45);border-top-color:#ffffff}
 
   #appView{background:#ffffff}
-  .sidebar{background:#f6f8fa;border-right-color:#d0d7de}
-  .nav-label{color:#6e7781;letter-spacing:.06em;font-weight:600}
-  .nav-item{color:#1f2328;border-radius:6px}
+  .sidebar{background:#f6f8fa;border-right-color:#d0d7de;padding:24px 16px 16px}
+  .nav-label{color:#6e7781;letter-spacing:0;text-transform:none;font-weight:600;font-size:.64rem}
+  .nav-item{color:#1f2328;border-radius:6px;padding:8px 12px;gap:10px}
   .nav-item .icon{color:#59636e}
   .nav-item:hover{background:#eaeef2;color:#1f2328}
   .nav-item.active{background:#ffffff;border-color:#d0d7de;color:#1f2328;font-weight:600;box-shadow:0 1px 0 rgba(31,35,40,.04)}
@@ -1206,15 +1206,15 @@
   .nav-item.nav-danger:hover{background:#ffebe9;color:#cf222e}
   .nav-item.nav-danger.active{background:#ffebe9;border-color:#ff8182;color:#cf222e}
   .nav-item.nav-danger.active .icon{color:#cf222e}
-  .sidebar-user{border-top-color:#d0d7de}
+  .sidebar-user{border-top-color:#d0d7de;padding-top:12px}
   .sidebar-user-info strong{color:#1f2328}
   .sidebar-user-info span{color:#59636e}
   .main{background:#ffffff}
-  .topbar{background:#ffffff;border-bottom-color:#d0d7de;backdrop-filter:none}
+  .topbar{background:#ffffff;border-bottom-color:#d0d7de;backdrop-filter:none;min-height:64px;padding:12px 32px}
   .topbar-title h1{color:#1f2328;font-weight:600}
   .topbar-title p{color:#59636e}
   .clock{border-right-color:#d0d7de}
-  .clock span{color:#6e7781}
+  .clock span{color:#6e7781;letter-spacing:0;text-transform:none}
   .clock strong{color:#1f2328}
   .dot-badge{box-shadow:0 0 0 2px #ffffff}
   #view-overview,#view-pending,#view-history,#view-settings{animation:none}
@@ -1228,7 +1228,7 @@
   .stat-trend.good{color:#1a7f37}
   .stat-trend.bad{color:#cf222e}
   .stat-trend.neutral{color:#59636e}
-  .stat-icon{border-radius:6px}
+  .stat-icon{display:none!important}
   .stat-icon.warn{background:#fff8c5;color:#9a6700;border-color:rgba(154,103,0,.25)}
   .stat-icon.ok{background:#dafbe1;color:#1a7f37;border-color:rgba(31,136,61,.25)}
   .stat-icon.bad{background:#ffebe9;color:#cf222e;border-color:rgba(207,34,46,.25)}
@@ -1399,6 +1399,28 @@
   .lw-banner-btn{background:#ffffff;border-color:#d0d7de;color:#cf222e}
   .lw-banner-btn:hover{background:#f3f4f6}
 
+  .stat-top{margin-bottom:8px}
+  .win-dots{display:none}
+  .content{padding:24px 32px 48px}
+  .card-head{padding:16px 20px 0}
+  .table-head{padding:16px 20px}
+  .settings-card{padding:20px}
+  thead th{letter-spacing:0;text-transform:none}
+  .scope-label{text-transform:none;letter-spacing:0}
+  .pc-info dt{text-transform:none;letter-spacing:0}
+  .chart-empty{margin:auto;color:#6e7781;font-size:.8rem;line-height:1.6;text-align:center}
+
+  @media (max-width:1024px){
+    .topbar{padding:12px 20px}
+    .content{padding:20px 24px 40px}
+  }
+  @media (max-width:720px){
+    .topbar{padding:10px 16px;min-height:64px}
+    .content{padding:16px 16px 36px}
+    .card-head{padding:14px 16px 0}
+    .table-head{padding:14px 16px}
+  }
+
 </style>
 </head>
 <body>
@@ -1499,8 +1521,8 @@
       </div>
 
       <div class="status-pill"><span></span> ระบบออนไลน์</div>
-      <h2>ยินดีต้อนรับกลับ</h2>
-      <p class="login-sub">เข้าสู่ระบบเพื่อตรวจสอบแจ้งเตือนการเข้าสู่ระบบของคุณ</p>
+      <h2>เข้าสู่ระบบ</h2>
+      <p class="login-sub">ตรวจสอบการแจ้งเตือนการเข้าสู่ระบบของคุณ</p>
 
       <form id="loginForm" novalidate>
         <div class="field">
@@ -2644,7 +2666,7 @@ const APP_LOGOS = {
       if (attemptLogin(user, pass)) {
         try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (err) {}
         enterApp(true);
-        toast('ยินดีต้อนรับ ผู้ดูแลระบบ', 'success');
+        toast('เข้าสู่ระบบสำเร็จ', 'success');
       } else {
         showLoginError(true);
         $('loginPass').focus();
@@ -2779,6 +2801,11 @@ const APP_LOGOS = {
       };
     });
     const max = Math.max.apply(null, [1].concat(data.map(function(d){ return d.approved + d.denied; })));
+    const total = data.reduce(function(sum, d){ return sum + d.approved + d.denied; }, 0);
+    if (!total) {
+      $('chart').innerHTML = '<div class="chart-empty">ยังไม่มีกิจกรรมในช่วง 7 วันที่ผ่านมา</div>';
+      return;
+    }
 
     $('chart').innerHTML = data.map(function(item, index){
       const ah = item.approved ? Math.max(4, Math.round(item.approved / max * 100)) : 0;
