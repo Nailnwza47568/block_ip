@@ -1004,11 +1004,21 @@
   .lw-danger{max-width:1040px}
   .lw-gh-card{
     background:#fff;color:#1f2328;border:1px solid #d0d7de;border-radius:10px;padding:22px 26px 24px;
-    box-shadow:0 18px 48px -34px rgba(0,0,0,.8);color-scheme:light;
+    box-shadow:0 1px 3px rgba(31,35,40,.08);color-scheme:light;
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans Thai','Sarabun',Tahoma,sans-serif;
   }
+  .lw-gh-flash{
+    display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;padding:10px 12px;
+    border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;color:#1f2328;
+    font-size:.78rem;line-height:1.55;
+  }
+  .lw-gh-flash .icon{width:16px;height:16px;margin-top:1px;color:#57606a}
+  .lw-gh-flash.is-danger{border-color:rgba(207,34,46,.4);background:#ffebe9}
+  .lw-gh-flash.is-danger .icon{color:#cf222e}
+  .lw-gh-flash.is-success{border-color:rgba(26,127,55,.4);background:#dafbe1}
+  .lw-gh-flash.is-success .icon{color:#1a7f37}
   .lw-gh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:14px}
-  .lw-gh-card h2{margin:0 0 5px;color:#d1242f;font-size:1.45rem;line-height:1.3;font-weight:600;letter-spacing:0}
+  .lw-gh-card h2{margin:0 0 5px;color:#1f2328;font-size:1.45rem;line-height:1.3;font-weight:600;letter-spacing:0}
   .lw-gh-lead{margin:0;max-width:730px;color:#57606a;font-size:.8rem;line-height:1.65}
   .lw-server-pill{
     display:inline-flex;align-items:center;gap:7px;flex:none;padding:6px 10px;border:1px solid #d0d7de;border-radius:999px;
@@ -1019,10 +1029,10 @@
   .lw-server-pill.is-online strong{color:#1a7f37}
   .lw-server-pill.is-offline,.lw-server-pill.is-shutting{border-color:#ff8182;background:#ffebe9}
   .lw-server-pill.is-offline strong,.lw-server-pill.is-shutting strong{color:#cf222e}
-  .lw-server-pill.is-offline .lw-server-dot,.lw-server-pill.is-shutting .lw-server-dot{background:#cf222e;box-shadow:0 0 0 3px rgba(207,34,46,.14);animation:lwBlink 1.2s steps(2,end) infinite}
+  .lw-server-pill.is-offline .lw-server-dot,.lw-server-pill.is-shutting .lw-server-dot{background:#cf222e;box-shadow:0 0 0 3px rgba(207,34,46,.14)}
   .lw-server-pill.is-booting{border-color:#d4a72c;background:#fff8c5}
   .lw-server-pill.is-booting strong{color:#7d4e00}
-  .lw-server-pill.is-booting .lw-server-dot{background:#bf8700;box-shadow:0 0 0 3px rgba(191,135,0,.14);animation:lwBlink .8s steps(2,end) infinite}
+  .lw-server-pill.is-booting .lw-server-dot{background:#bf8700;box-shadow:0 0 0 3px rgba(191,135,0,.14)}
   .lw-gh-box{border:1px solid #fd8c73;border-radius:8px;overflow:hidden}
   .lw-gh-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px 16px;border-bottom:1px solid #d8dee4}
   .lw-gh-row:last-child{border-bottom:0}
@@ -1037,34 +1047,9 @@
   .lw-gh-btn:disabled{opacity:.48;cursor:not-allowed}
   .lw-danger-note{
     display:flex;align-items:flex-start;gap:6px;margin:12px 0 0;color:#6e7781;
-    font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.58rem;letter-spacing:.04em;line-height:1.55;
+    font-size:.7rem;line-height:1.6;
   }
   .lw-danger-note .icon{width:13px;height:13px;margin-top:1px;color:#cf222e}
-
-  .lw-rack-card{
-    margin-top:16px;padding:17px 19px 14px;border:1px solid var(--line);border-radius:12px;
-    background:linear-gradient(170deg,rgba(15,25,43,.95),rgba(7,12,23,.96));color:var(--text);
-    box-shadow:0 16px 40px -34px #000;
-  }
-  .lw-rack-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
-  .lw-rack-kicker{display:block;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.56rem;letter-spacing:.15em;color:#7f93b5}
-  .lw-rack-head strong{display:block;margin-top:2px;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.7rem;letter-spacing:.06em;color:#79e4b0}
-  .lw-rack-tag{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.52rem;letter-spacing:.12em;color:#94a3b8;border:1px solid var(--line);padding:3px 7px;border-radius:5px}
-  .lw-node{display:flex;align-items:center;gap:10px;min-height:35px;border-top:1px solid rgba(148,163,184,.1);font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
-  .lw-node:first-child{border-top:0}
-  .lw-node-led{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.7);flex:none}
-  .lw-node-id{width:138px;flex:none;line-height:1.35}
-  .lw-node-id strong{display:block;font-size:.63rem;font-weight:500;letter-spacing:.04em;color:#e2e8f0}
-  .lw-node-id small{display:block;font-size:.54rem;color:#7285a3;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lw-node-meter{flex:1;height:4px;min-width:24px;border-radius:99px;background:#172238;overflow:hidden}
-  .lw-node-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2bbf89,#8af0c2);opacity:.8;transition:width .35s ease}
-  .lw-node-state{width:66px;flex:none;text-align:right;font-size:.54rem;letter-spacing:.07em;color:#6ee7b7}
-  .lw-node.is-offline .lw-node-led{background:#fb7185;box-shadow:0 0 8px rgba(251,113,133,.8)}
-  .lw-node.is-offline .lw-node-state{color:#fda4af}
-  .lw-node.is-offline .lw-node-meter i{width:0!important;opacity:0}
-  .lw-node.is-booting .lw-node-led{background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.8);animation:lwBlink .8s steps(2,end) infinite}
-  .lw-node.is-booting .lw-node-state{color:#fcd34d}
-  .lw-node.is-booting .lw-node-meter i{width:36%!important;background:#fbbf24;opacity:.85}
 
   /* GitHub-style shutdown confirmation */
   .lw-shutdown-modal{z-index:170!important;background:rgba(8,12,20,.58)!important;backdrop-filter:blur(3px);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans Thai','Sarabun',Tahoma,sans-serif}
@@ -1107,30 +1092,6 @@
   .lw-gh-btn-secondary:hover{background:#eef1f4}
   .lw-gh-btn-danger{border-color:#cf222e;background:#cf222e;color:#fff}
   .lw-gh-btn-danger:hover{background:#a40e26;border-color:#a40e26}
-  .lw-gh-sim-note{margin:14px 0 0;text-align:center;color:#8c959f;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.54rem;letter-spacing:.05em}
-
-  /* full-screen dramatic shutdown sequence */
-  .lw-shutdown-overlay{
-    position:fixed;inset:0;z-index:220;display:grid;place-items:center;overflow:hidden;
-    visibility:hidden;opacity:0;background:radial-gradient(circle at 50% 45%,#3c090a 0%,#160405 45%,#030203 100%);
-    color:#ff4d4d;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;text-align:center;
-    transition:opacity .25s,visibility .25s;outline:none;
-  }
-  .lw-shutdown-overlay.open{visibility:visible;opacity:1}
-  .lw-so-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none;opacity:.6}
-  .lw-so-hazard{position:absolute;top:0;left:0;right:0;height:12px;background:repeating-linear-gradient(-45deg,#ffca28 0 12px,#0c0b0e 12px 24px)}
-  .lw-so-hazard.bottom{top:auto;bottom:0}
-  .lw-so-content{position:relative;z-index:1;padding:24px;max-width:920px}
-  .lw-so-kicker{font-size:.62rem;font-weight:600;letter-spacing:.22em;color:#ff8d8d;opacity:.85}
-  .lw-so-title{margin-top:16px;font-size:clamp(1.25rem,3.6vw,2.25rem);font-weight:600;letter-spacing:.08em;color:#ff4a4a;text-shadow:0 0 24px rgba(255,40,40,.6);animation:lwFlicker 1.7s infinite}
-  .lw-so-count{margin:6px 0 4px;font-size:clamp(7.5rem,27vw,14rem);font-weight:600;line-height:1.05;color:#fff;text-shadow:0 0 28px #ff2d2d,0 0 90px rgba(255,35,35,.65);animation:lwGlitch .55s steps(2,end) infinite}
-  .lw-so-log{font-size:clamp(.68rem,1.8vw,.86rem);letter-spacing:.05em;color:#ff9f9f;min-height:1.5em}
-  .lw-so-sub{margin-top:24px;font-size:.55rem;letter-spacing:.16em;color:#996a6d}
-
-  @keyframes lwBlink{0%,49%{opacity:1}50%,100%{opacity:.25}}
-  @keyframes lwFlicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1}20%,22%,24%,55%{opacity:.35}}
-  @keyframes lwGlitch{0%{transform:translate(0)}20%{transform:translate(-3px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,2px)}80%{transform:translate(3px,0)}100%{transform:translate(0)}}
-
   @media (max-width:900px){
     .lw-gh-row{gap:14px}
     .lw-gh-btn{min-width:120px}
@@ -1140,9 +1101,6 @@
     .lw-gh-card h2{font-size:1.3rem}
     .lw-gh-row{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
     .lw-gh-btn{width:100%}
-    .lw-rack-card{padding:15px 13px 11px}
-    .lw-node-id{width:118px}
-    .lw-node-state{width:58px}
     .lw-offline-banner{align-items:flex-start;flex-wrap:wrap}
     .lw-banner-btn{margin-left:0}
     .lw-shutdown-modal{padding:12px}
@@ -1150,9 +1108,6 @@
     .lw-gh-modal-body{padding:18px 16px 18px}
     .lw-gh-modal-stats{gap:4px 10px;font-size:.66rem}
     .lw-gh-actions{grid-template-columns:1fr}
-    .lw-so-content{padding:28px 14px}
-    .lw-so-kicker{font-size:.52rem;letter-spacing:.14em}
-    .lw-so-sub{font-size:.45rem;letter-spacing:.1em}
   }
 
 </style>
@@ -1636,6 +1591,10 @@
       <section id="view-danger" class="hidden">
         <div class="lw-danger">
           <div class="lw-gh-card">
+            <div class="lw-gh-flash hidden" id="lwGhFlash" role="status">
+              <svg class="icon" id="lwGhFlashIcon"><use href="#icon-alert"></use></svg>
+              <span id="lwGhFlashText"></span>
+            </div>
             <div class="lw-gh-head">
               <div>
                 <h2>Danger Zone</h2>
@@ -1668,16 +1627,6 @@
             </p>
           </div>
 
-          <div class="lw-rack-card">
-            <div class="lw-rack-head">
-              <div>
-                <span class="lw-rack-kicker">LOGINWATCH CORE CLUSTER</span>
-                <strong id="lwRackSummary">5/5 NODES ONLINE</strong>
-              </div>
-              <span class="lw-rack-tag">LIVE</span>
-            </div>
-            <div id="lwServerRack"></div>
-          </div>
         </div>
       </section>
     </main>
@@ -1911,19 +1860,6 @@
   </div>
 </div>
 
-<div class="lw-shutdown-overlay" id="lwShutdownOverlay" aria-hidden="true" tabindex="-1">
-  <div class="lw-so-scan" aria-hidden="true"></div>
-  <div class="lw-so-hazard top" aria-hidden="true"></div>
-  <div class="lw-so-content">
-    <div class="lw-so-kicker">RESTRICTED OPERATION // EMERGENCY SHUTDOWN</div>
-    <div class="lw-so-title" id="lwOverlayTitle">SHUTDOWN INITIATED</div>
-    <div class="lw-so-count" id="lwOverlayCount">5</div>
-    <div class="lw-so-log" id="lwOverlayLog">Terminating CORE-01 ...</div>
-    <div class="lw-so-sub">ALL SERVICES OFFLINE · CONNECTION LOST</div>
-  </div>
-  <div class="lw-so-hazard bottom" aria-hidden="true"></div>
-</div>
-
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
 <script>
@@ -1993,13 +1929,6 @@ const APP_LOGOS = {
     'ฉันไม่ได้เข้าสู่ระบบด้วยตัวเอง','อุปกรณ์นี้ไม่คุ้นเคย','สถานที่นี้ไม่คุ้นเคย',
     'ไม่รู้จักแอปหรือบริการนี้','สงสัยว่าบัญชีถูกเข้าถึง'
   ];
-  const SERVER_NODES = [
-    {id:'CORE-01', name:'orchestrator', load:64},
-    {id:'AUTH-02', name:'identity gateway', load:41},
-    {id:'DATA-03', name:'primary datastore', load:78},
-    {id:'EDGE-04', name:'traffic ingress', load:55},
-    {id:'BACKUP-05', name:'cold standby', load:23}
-  ];
   const DEFAULT_FORM = {
     name: 'manassanankhumyaito',
     email: 'manassanun270752@gmail.com',
@@ -2027,8 +1956,7 @@ const APP_LOGOS = {
     denyId: null,
     confirmResolve: null,
     lastFocus: null,
-    server: 'online',
-    nodeStates: []
+    server: 'online'
   };
 
   /* ---------- helpers ---------- */
@@ -3368,7 +3296,7 @@ const APP_LOGOS = {
   }
 
   function syncLock(){
-    const open = qs('.drawer.open') || qs('.modal-wrap.open') || qs('.sidebar.open') || qs('.lw-shutdown-overlay.open');
+    const open = qs('.drawer.open') || qs('.modal-wrap.open') || qs('.sidebar.open');
     document.body.classList.toggle('lock', !!open);
   }
 
@@ -3544,20 +3472,16 @@ const APP_LOGOS = {
     return new Promise(function(resolve){ setTimeout(resolve, ms); });
   }
 
-  function renderServerRack(){
-    const rack = $('lwServerRack');
-    if (!rack) return;
-    rack.innerHTML = SERVER_NODES.map(function(node, i){
-      const st = state.nodeStates[i] || 'online';
-      const label = st === 'online' ? 'ONLINE' : (st === 'offline' ? 'OFFLINE' : 'BOOTING');
-      const width = st === 'online' ? node.load : (st === 'booting' ? 36 : 0);
-      return '<div class="lw-node is-' + st + '">' +
-        '<span class="lw-node-led" aria-hidden="true"></span>' +
-        '<div class="lw-node-id"><strong>' + esc(node.id) + '</strong><small>' + esc(node.name) + '</small></div>' +
-        '<div class="lw-node-meter" aria-hidden="true"><i style="width:' + width + '%"></i></div>' +
-        '<span class="lw-node-state">' + label + '</span>' +
-      '</div>';
-    }).join('');
+  function setServerFlash(kind, message){
+    const el = $('lwGhFlash');
+    if (!el) return;
+    if (!message) {
+      el.classList.add('hidden');
+      return;
+    }
+    el.className = 'lw-gh-flash' + (kind === 'danger' ? ' is-danger' : (kind === 'success' ? ' is-success' : ''));
+    $('lwGhFlashIcon').innerHTML = '<use href="#icon-' + (kind === 'success' ? 'check-circle' : 'alert') + '"></use>';
+    $('lwGhFlashText').textContent = message;
   }
 
   function renderDangerZone(){
@@ -3566,16 +3490,12 @@ const APP_LOGOS = {
     const modeClass = server === 'online' ? 'is-online' : (server === 'offline' ? 'is-offline' : (server === 'shutting' ? 'is-shutting' : 'is-booting'));
     $('lwServerPill').className = 'lw-server-pill ' + modeClass;
     $('lwServerPillText').textContent = server === 'online' ? 'SERVER ONLINE' : (server === 'offline' ? 'SERVER OFFLINE' : (server === 'shutting' ? 'SHUTTING DOWN' : 'REBOOTING'));
-    let onlineCount = 0;
-    state.nodeStates.forEach(function(st){ if (st === 'online') onlineCount++; });
-    $('lwRackSummary').textContent = onlineCount + '/' + SERVER_NODES.length + ' NODES ONLINE';
     const restart = $('lwRestartBtn');
     restart.textContent = server === 'offline' ? 'Restore server' : (server === 'booting' ? 'Rebooting...' : 'Restart server');
     restart.disabled = server === 'booting' || server === 'shutting';
     $('lwShutdownBtn').disabled = server !== 'online';
     $('serverOfflineBanner').classList.toggle('hidden', server !== 'offline');
     document.body.classList.toggle('lw-server-offline', server !== 'online');
-    renderServerRack();
   }
 
   function resetShutdownModal(){
@@ -3634,9 +3554,9 @@ const APP_LOGOS = {
     startServerShutdown();
   }
 
-  async function startServerShutdown(){
+  function startServerShutdown(){
     if (state.server !== 'online') return;
-    state.server = 'shutting';
+    state.server = 'offline';
     if (state.settings.auto) {
       state.settings.auto = false;
       stopAuto();
@@ -3645,37 +3565,7 @@ const APP_LOGOS = {
     }
     closeNotif();
     renderDangerZone();
-
-    const overlay = $('lwShutdownOverlay');
-    overlay.classList.add('open');
-    overlay.setAttribute('aria-hidden', 'false');
-    syncLock();
-    try { overlay.focus({preventScroll:true}); } catch (err) { try { overlay.focus(); } catch (e) {} }
-    $('lwOverlayTitle').textContent = 'SHUTDOWN INITIATED';
-    $('lwOverlayCount').textContent = '5';
-    $('lwOverlayLog').textContent = 'Terminating CORE-01 ...';
-
-    const counts = [5, 4, 3, 2, 1];
-    for (let i = 0; i < counts.length; i++) {
-      state.nodeStates[i] = 'offline';
-      renderDangerZone();
-      $('lwOverlayCount').textContent = String(counts[i]);
-      $('lwOverlayLog').textContent = 'Terminating ' + SERVER_NODES[i].id + ' ...';
-      await lwSleep(680);
-    }
-
-    $('lwOverlayTitle').textContent = 'SYSTEM OFFLINE';
-    $('lwOverlayCount').textContent = '00';
-    $('lwOverlayLog').textContent = 'All services terminated. Connection lost.';
-    state.server = 'offline';
-    state.nodeStates = SERVER_NODES.map(function(){ return 'offline'; });
-    renderDangerZone();
-    await lwSleep(1550);
-
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden', 'true');
-    syncLock();
-    toast('SERVER OFFLINE — ระบบหยุดเซิร์ฟเวอร์แล้ว', 'danger');
+    setServerFlash('danger', 'LoginWatch server has been shut down. All services are offline.');
     setTimeout(function(){ try { $('lwRestartBtn').focus(); } catch (err) {} }, 80);
   }
 
@@ -3683,15 +3573,14 @@ const APP_LOGOS = {
     if (state.server === 'booting' || state.server === 'shutting') return;
     const wasOffline = state.server === 'offline';
     state.server = 'booting';
-    state.nodeStates = SERVER_NODES.map(function(){ return 'booting'; });
+    setServerFlash('', '');
     renderDangerZone();
-    await lwSleep(1150);
+    await lwSleep(1300);
     if (state.server !== 'booting') return;
-    await lwSleep(1150);
     state.server = 'online';
-    state.nodeStates = SERVER_NODES.map(function(){ return 'online'; });
     renderDangerZone();
-    toast(wasOffline ? 'SERVER ONLINE — ระบบกลับมาออนไลน์แล้ว' : 'SERVER RESTARTED — รีสตาร์ทเซิร์ฟเวอร์แล้ว', 'success');
+    setServerFlash('success', wasOffline ? 'LoginWatch server has been restored. All services are online.' : 'LoginWatch server restarted successfully.');
+    setTimeout(function(){ try { $('lwRestartBtn').focus(); } catch (err) {} }, 80);
   }
 
   /* ---------- bind ---------- */
@@ -3866,7 +3755,6 @@ const APP_LOGOS = {
     purgeLegacyStorage();
     hydrate();
     state.server = 'online';
-    state.nodeStates = SERVER_NODES.map(function(){ return 'online'; });
     fillApps();
     fillAccountAppPicker();
     if ($('previewAppIcon')) $('previewAppIcon').innerHTML = appLogoMarkup('instagram');
