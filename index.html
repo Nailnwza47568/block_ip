@@ -981,12 +981,188 @@
   .alert-actions{grid-template-columns:1fr}
 }
 
+  /* ---------- v4: Danger Zone / server shutdown (GitHub-style simulation) ---------- */
+  .nav-item.nav-danger{color:#fda4af}
+  .nav-item.nav-danger .icon{color:#fb7185}
+  .nav-item.nav-danger:hover{background:rgba(251,113,133,.08);color:#fecdd3}
+  .nav-item.nav-danger.active{background:rgba(251,113,133,.13);color:#ffe4e6;border-color:rgba(251,113,133,.28)}
+  .nav-item.nav-danger.active .icon{color:#fb7185}
+
+  .lw-offline-banner{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 12px;
+    border:1px solid rgba(251,113,133,.35);border-radius:12px;background:rgba(251,113,133,.09);
+    color:#fecdd3;font-size:.76rem;line-height:1.6;
+  }
+  .lw-offline-banner .icon{width:18px;height:18px;color:#fb7185;flex:none}
+  .lw-offline-banner strong{color:#ffe4e6;font-weight:700}
+  .lw-banner-btn{
+    margin-left:auto;flex:none;border:1px solid rgba(251,113,133,.35);background:rgba(251,113,133,.14);
+    color:#ffe4e6;border-radius:8px;padding:6px 10px;font-size:.68rem;font-weight:600;
+  }
+  .lw-banner-btn:hover{background:rgba(251,113,133,.24)}
+
+  .lw-danger{max-width:1040px}
+  .lw-gh-card{
+    background:#fff;color:#1f2328;border:1px solid #d0d7de;border-radius:10px;padding:22px 26px 24px;
+    box-shadow:0 18px 48px -34px rgba(0,0,0,.8);color-scheme:light;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans Thai','Sarabun',Tahoma,sans-serif;
+  }
+  .lw-gh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+  .lw-gh-card h2{margin:0 0 5px;color:#d1242f;font-size:1.45rem;line-height:1.3;font-weight:600;letter-spacing:0}
+  .lw-gh-lead{margin:0;max-width:730px;color:#57606a;font-size:.8rem;line-height:1.65}
+  .lw-server-pill{
+    display:inline-flex;align-items:center;gap:7px;flex:none;padding:6px 10px;border:1px solid #d0d7de;border-radius:999px;
+    background:#f6f8fa;color:#57606a;font-size:.62rem;letter-spacing:.05em;
+    font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  }
+  .lw-server-dot{width:7px;height:7px;border-radius:50%;background:#1a7f37;box-shadow:0 0 0 3px rgba(26,127,55,.13);flex:none}
+  .lw-server-pill.is-online strong{color:#1a7f37}
+  .lw-server-pill.is-offline,.lw-server-pill.is-shutting{border-color:#ff8182;background:#ffebe9}
+  .lw-server-pill.is-offline strong,.lw-server-pill.is-shutting strong{color:#cf222e}
+  .lw-server-pill.is-offline .lw-server-dot,.lw-server-pill.is-shutting .lw-server-dot{background:#cf222e;box-shadow:0 0 0 3px rgba(207,34,46,.14);animation:lwBlink 1.2s steps(2,end) infinite}
+  .lw-server-pill.is-booting{border-color:#d4a72c;background:#fff8c5}
+  .lw-server-pill.is-booting strong{color:#7d4e00}
+  .lw-server-pill.is-booting .lw-server-dot{background:#bf8700;box-shadow:0 0 0 3px rgba(191,135,0,.14);animation:lwBlink .8s steps(2,end) infinite}
+  .lw-gh-box{border:1px solid #fd8c73;border-radius:8px;overflow:hidden}
+  .lw-gh-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px 16px;border-bottom:1px solid #d8dee4}
+  .lw-gh-row:last-child{border-bottom:0}
+  .lw-gh-row h3{margin:0 0 3px;font-size:.89rem;font-weight:600;line-height:1.5;color:#1f2328}
+  .lw-gh-row p{margin:0;max-width:690px;color:#57606a;font-size:.77rem;line-height:1.65}
+  .lw-gh-btn{
+    flex:none;min-width:142px;padding:7px 12px;border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;
+    color:#cf222e;font-weight:600;font-size:.76rem;line-height:1.45;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .lw-gh-btn:hover:not(:disabled){background:#a40e26;border-color:#a40e26;color:#fff}
+  .lw-gh-btn:disabled{opacity:.48;cursor:not-allowed}
+  .lw-danger-note{
+    display:flex;align-items:flex-start;gap:6px;margin:12px 0 0;color:#6e7781;
+    font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.58rem;letter-spacing:.04em;line-height:1.55;
+  }
+  .lw-danger-note .icon{width:13px;height:13px;margin-top:1px;color:#cf222e}
+
+  .lw-rack-card{
+    margin-top:16px;padding:17px 19px 14px;border:1px solid var(--line);border-radius:12px;
+    background:linear-gradient(170deg,rgba(15,25,43,.95),rgba(7,12,23,.96));color:var(--text);
+    box-shadow:0 16px 40px -34px #000;
+  }
+  .lw-rack-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .lw-rack-kicker{display:block;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.56rem;letter-spacing:.15em;color:#7f93b5}
+  .lw-rack-head strong{display:block;margin-top:2px;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.7rem;letter-spacing:.06em;color:#79e4b0}
+  .lw-rack-tag{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.52rem;letter-spacing:.12em;color:#94a3b8;border:1px solid var(--line);padding:3px 7px;border-radius:5px}
+  .lw-node{display:flex;align-items:center;gap:10px;min-height:35px;border-top:1px solid rgba(148,163,184,.1);font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+  .lw-node:first-child{border-top:0}
+  .lw-node-led{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.7);flex:none}
+  .lw-node-id{width:138px;flex:none;line-height:1.35}
+  .lw-node-id strong{display:block;font-size:.63rem;font-weight:500;letter-spacing:.04em;color:#e2e8f0}
+  .lw-node-id small{display:block;font-size:.54rem;color:#7285a3;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lw-node-meter{flex:1;height:4px;min-width:24px;border-radius:99px;background:#172238;overflow:hidden}
+  .lw-node-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2bbf89,#8af0c2);opacity:.8;transition:width .35s ease}
+  .lw-node-state{width:66px;flex:none;text-align:right;font-size:.54rem;letter-spacing:.07em;color:#6ee7b7}
+  .lw-node.is-offline .lw-node-led{background:#fb7185;box-shadow:0 0 8px rgba(251,113,133,.8)}
+  .lw-node.is-offline .lw-node-state{color:#fda4af}
+  .lw-node.is-offline .lw-node-meter i{width:0!important;opacity:0}
+  .lw-node.is-booting .lw-node-led{background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.8);animation:lwBlink .8s steps(2,end) infinite}
+  .lw-node.is-booting .lw-node-state{color:#fcd34d}
+  .lw-node.is-booting .lw-node-meter i{width:36%!important;background:#fbbf24;opacity:.85}
+
+  /* GitHub-style shutdown confirmation */
+  .lw-shutdown-modal{z-index:170!important;background:rgba(8,12,20,.58)!important;backdrop-filter:blur(3px);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans Thai','Sarabun',Tahoma,sans-serif}
+  .lw-gh-modal{
+    width:min(100%,460px);background:#fff!important;color:#1f2328;border:1px solid #d0d7de!important;border-radius:12px!important;
+    box-shadow:0 28px 70px -20px rgba(0,0,0,.65)!important;overflow:hidden;color-scheme:light;
+  }
+  .lw-gh-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #d8dee4}
+  .lw-gh-modal-head h3{margin:0;color:#1f2328;font-size:.93rem;font-weight:600;line-height:1.5}
+  .lw-gh-close{width:30px;height:30px;flex:none;border:1px solid #d0d7de;border-radius:8px;background:#f6f8fa;color:#57606a;display:grid;place-items:center}
+  .lw-gh-close:hover{background:#eef1f4}
+  .lw-gh-close .icon{width:15px;height:15px}
+  .lw-gh-modal-body{padding:20px 20px 22px}
+  .lw-gh-modal-icon{width:44px;height:44px;margin:2px auto 9px;display:grid;place-items:center;border:1px solid #d0d7de;border-radius:10px;background:#f6f8fa;color:#57606a}
+  .lw-gh-modal-icon .icon{width:24px;height:24px}
+  .lw-gh-modal-name{margin:0;text-align:center;font-size:1.08rem;line-height:1.45;font-weight:600;color:#1f2328}
+  .lw-gh-modal-stats{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:6px 0 15px;color:#57606a;font-size:.7rem;line-height:1.4}
+  .lw-gh-modal-stats span{display:inline-flex;align-items:center;gap:5px}
+  .lw-gh-modal-stats .icon{width:13px;height:13px}
+  .lw-gh-modal-divider{height:1px;background:#d8dee4;margin:0 0 15px}
+  .lw-gh-btn-full{
+    display:flex;justify-content:center;width:100%;padding:9px 14px;border:1px solid #d0d7de;border-radius:7px;
+    background:#f6f8fa;color:#1f2328;font-weight:600;font-size:.8rem;line-height:1.45;text-align:center;
+  }
+  .lw-gh-btn-full:hover{background:#eef1f4}
+  .lw-gh-warning{display:flex;align-items:flex-start;gap:9px;padding:13px;margin-bottom:14px;border:1px solid rgba(212,167,44,.48);border-radius:6px;background:#fff8c5;color:#1f2328;font-size:.78rem;font-weight:600;line-height:1.6}
+  .lw-gh-warning .icon{width:17px;height:17px;margin-top:1px;color:#9a6700}
+  .lw-gh-effects{position:relative;margin:0 0 18px;padding:0 0 0 22px;color:#57606a;font-size:.78rem;line-height:1.7}
+  .lw-gh-effects::before{content:'';position:absolute;left:5px;top:5px;bottom:5px;width:2px;background:#d0d7de}
+  .lw-gh-effects::after{content:'';position:absolute;left:1px;top:6px;width:10px;height:10px;border-radius:50%;background:#57606a}
+  .lw-gh-effects strong{color:#1f2328;font-weight:600}
+  .lw-gh-confirm-copy{margin:0 0 14px;text-align:center;color:#57606a;font-size:.77rem;line-height:1.65}
+  .lw-gh-field-label{display:block;margin-bottom:5px;color:#1f2328;font-size:.72rem;font-weight:600}
+  .lw-gh-input{width:100%;height:38px;padding:7px 10px;border:1px solid #d0d7de;border-radius:6px;background:#fff;color:#1f2328;font-size:.84rem;line-height:1.4;outline:none}
+  .lw-gh-input:focus{border-color:#0969da;box-shadow:0 0 0 3px rgba(9,105,218,.18)}
+  .lw-gh-input::placeholder{color:#8c959f}
+  .lw-gh-error{margin:7px 0 0;color:#cf222e;font-size:.7rem;font-weight:600}
+  .lw-gh-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+  .lw-gh-btn-secondary,.lw-gh-btn-danger{display:flex;justify-content:center;padding:8px 12px;border-radius:7px;font-weight:600;font-size:.78rem;line-height:1.45;border:1px solid #d0d7de;background:#f6f8fa;color:#1f2328}
+  .lw-gh-btn-secondary:hover{background:#eef1f4}
+  .lw-gh-btn-danger{border-color:#cf222e;background:#cf222e;color:#fff}
+  .lw-gh-btn-danger:hover{background:#a40e26;border-color:#a40e26}
+  .lw-gh-sim-note{margin:14px 0 0;text-align:center;color:#8c959f;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.54rem;letter-spacing:.05em}
+
+  /* full-screen dramatic shutdown sequence */
+  .lw-shutdown-overlay{
+    position:fixed;inset:0;z-index:220;display:grid;place-items:center;overflow:hidden;
+    visibility:hidden;opacity:0;background:radial-gradient(circle at 50% 45%,#3c090a 0%,#160405 45%,#030203 100%);
+    color:#ff4d4d;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;text-align:center;
+    transition:opacity .25s,visibility .25s;outline:none;
+  }
+  .lw-shutdown-overlay.open{visibility:visible;opacity:1}
+  .lw-so-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);pointer-events:none;opacity:.6}
+  .lw-so-hazard{position:absolute;top:0;left:0;right:0;height:12px;background:repeating-linear-gradient(-45deg,#ffca28 0 12px,#0c0b0e 12px 24px)}
+  .lw-so-hazard.bottom{top:auto;bottom:0}
+  .lw-so-content{position:relative;z-index:1;padding:24px;max-width:920px}
+  .lw-so-kicker{font-size:.62rem;font-weight:600;letter-spacing:.22em;color:#ff8d8d;opacity:.85}
+  .lw-so-title{margin-top:16px;font-size:clamp(1.25rem,3.6vw,2.25rem);font-weight:600;letter-spacing:.08em;color:#ff4a4a;text-shadow:0 0 24px rgba(255,40,40,.6);animation:lwFlicker 1.7s infinite}
+  .lw-so-count{margin:6px 0 4px;font-size:clamp(7.5rem,27vw,14rem);font-weight:600;line-height:1.05;color:#fff;text-shadow:0 0 28px #ff2d2d,0 0 90px rgba(255,35,35,.65);animation:lwGlitch .55s steps(2,end) infinite}
+  .lw-so-log{font-size:clamp(.68rem,1.8vw,.86rem);letter-spacing:.05em;color:#ff9f9f;min-height:1.5em}
+  .lw-so-sub{margin-top:24px;font-size:.55rem;letter-spacing:.16em;color:#996a6d}
+
+  @keyframes lwBlink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+  @keyframes lwFlicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1}20%,22%,24%,55%{opacity:.35}}
+  @keyframes lwGlitch{0%{transform:translate(0)}20%{transform:translate(-3px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,2px)}80%{transform:translate(3px,0)}100%{transform:translate(0)}}
+
+  @media (max-width:900px){
+    .lw-gh-row{gap:14px}
+    .lw-gh-btn{min-width:120px}
+  }
+  @media (max-width:720px){
+    .lw-gh-card{padding:18px 16px 18px}
+    .lw-gh-card h2{font-size:1.3rem}
+    .lw-gh-row{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+    .lw-gh-btn{width:100%}
+    .lw-rack-card{padding:15px 13px 11px}
+    .lw-node-id{width:118px}
+    .lw-node-state{width:58px}
+    .lw-offline-banner{align-items:flex-start;flex-wrap:wrap}
+    .lw-banner-btn{margin-left:0}
+    .lw-shutdown-modal{padding:12px}
+    .lw-gh-modal-head{padding:13px 15px}
+    .lw-gh-modal-body{padding:18px 16px 18px}
+    .lw-gh-modal-stats{gap:4px 10px;font-size:.66rem}
+    .lw-gh-actions{grid-template-columns:1fr}
+    .lw-so-content{padding:28px 14px}
+    .lw-so-kicker{font-size:.52rem;letter-spacing:.14em}
+    .lw-so-sub{font-size:.45rem;letter-spacing:.1em}
+  }
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.1c0 4.4-3 7.7-7 9.4-4-1.7-7-5-7-9.4V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="icon-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></symbol>
+    <symbol id="icon-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.2 6.8a8 8 0 1011.6 0"/></symbol>
     <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
     <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 21c0-4 3.4-6.2 7.5-6.2s7.5 2.2 7.5 6.2"/></symbol>
     <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.2 12S5.8 6 12 6s9.8 6 9.8 6-3.6 6-9.8 6-9.8-6-9.8-6z"/><circle cx="12" cy="12" r="2.7"/></symbol>
@@ -1053,10 +1229,10 @@
           <span>เมื่อสักครู่</span>
         </div>
         <div class="preview-alert-head">
-          <div class="app-icon sm" id="previewAppIcon" style="background:linear-gradient(135deg,#ea4335,#fbbc05)">M</div>
+          <div class="app-icon sm" id="previewAppIcon" style="background:linear-gradient(135deg,#f58529,#dd2a7b)">IG</div>
           <div>
-            <strong>มีคนเข้าสู่ระบบ Gmail ของคุณ</strong>
-            <span>nattawut.s@demo.mail</span>
+            <strong>มีคนเข้าสู่ระบบ Instagram ของคุณ</strong>
+            <span>manassanun270752@gmail.com</span>
           </div>
         </div>
         <div class="preview-line">Windows 11 · Chrome · กรุงเทพฯ ประเทศไทย</div>
@@ -1064,7 +1240,7 @@
           <span class="fake-btn ok"><svg class="icon" style="width:13px;height:13px"><use href="#icon-check"></use></svg> ใช่ ฉันเอง</span>
           <span class="fake-btn bad"><svg class="icon" style="width:13px;height:13px"><use href="#icon-x"></use></svg> ไม่ใช่ฉัน</span>
         </div>
-        <div class="floating-badge"><span class="dot"></span> ตรวจพบ 128 การเข้าสู่ระบบวันนี้</div>
+        <div class="floating-badge"><span class="dot"></span> ระบบพร้อมเฝ้าระวังให้คุณ</div>
       </div>
     </div>
 
@@ -1115,8 +1291,8 @@
       <div class="demo-box">
         <div><strong>บัญชีทดลอง</strong><span>คลิกเพื่อเติมข้อมูลเดโม</span></div>
         <div class="cred-chips">
-          <button type="button" class="cred" data-fill="user">admin</button>
-          <button type="button" class="cred" data-fill="pass">1234</button>
+          <button type="button" class="cred" data-fill="user">47568</button>
+          <button type="button" class="cred" data-fill="pass">Jaonai55</button>
         </div>
       </div>
 
@@ -1158,6 +1334,9 @@
       <button type="button" class="nav-item" data-view="settings">
         <svg class="icon"><use href="#icon-settings"></use></svg> ตั้งค่า
       </button>
+      <button type="button" class="nav-item nav-danger" data-view="danger">
+        <svg class="icon"><use href="#icon-alert"></use></svg> Danger Zone
+      </button>
     </nav>
 
     <div class="sidebar-card">
@@ -1165,7 +1344,7 @@
       <p>โหมดสาธิต</p>
       <span>สร้างแจ้งเตือนการเข้าสู่ระบบปลอมและทดลองยืนยันได้อย่างอิสระ ข้อมูลไม่ถูกส่งออกจากเครื่อง</span>
       <button type="button" class="btn btn-ghost" data-action="reset-demo">
-        <svg class="icon"><use href="#icon-refresh"></use></svg> รีเซ็ตข้อมูลตัวอย่าง
+        <svg class="icon"><use href="#icon-refresh"></use></svg> รีเซ็ตระบบ
       </button>
     </div>
 
@@ -1173,7 +1352,7 @@
       <div class="avatar" style="background:linear-gradient(135deg,#4f8cff,#22d3ee)">ผ</div>
       <div class="sidebar-user-info">
         <strong>ผู้ดูแลระบบ</strong>
-        <span>admin · สิทธิ์เต็ม</span>
+        <span>47568 · สิทธิ์เต็ม</span>
       </div>
       <button type="button" class="btn-icon" data-action="logout" title="ออกจากระบบ" aria-label="ออกจากระบบ">
         <svg class="icon"><use href="#icon-logout"></use></svg>
@@ -1214,6 +1393,11 @@
     </header>
 
     <main class="content">
+      <div class="lw-offline-banner hidden" id="serverOfflineBanner" role="status">
+        <svg class="icon"><use href="#icon-alert"></use></svg>
+        <span><strong>SERVER OFFLINE</strong> — เซิร์ฟเวอร์ LoginWatch จำลองออฟไลน์อยู่ ระบบติดตามและสร้างแจ้งเตือนใหม่หยุดทำงาน</span>
+        <button type="button" class="lw-banner-btn" data-action="go-danger">Danger Zone</button>
+      </div>
       <div class="scope-bar" id="scopeBar">
         <div class="scope-main">
           <span class="scope-icon"><svg class="icon"><use href="#icon-mail"></use></svg></span>
@@ -1432,10 +1616,10 @@
           </section>
 
           <section class="card settings-card">
-            <h3>ข้อมูลเดโม</h3>
+            <h3>ข้อมูลระบบ</h3>
             <p class="desc">จัดการแจ้งเตือนทั้งหมดที่เก็บอยู่ในเบราว์เซอร์นี้</p>
             <div class="setting-row">
-              <div><strong>รีเซ็ตข้อมูลตัวอย่าง</strong><span>คืนค่าแจ้งเตือนตั้งต้น 35 รายการ</span></div>
+              <div><strong>รีเซ็ตระบบ</strong><span>คืนค่าอีเมลเริ่มต้น 1 อีเมล และล้างแจ้งเตือนทั้งหมด</span></div>
               <button type="button" class="btn btn-ghost" data-action="reset-demo">รีเซ็ต</button>
             </div>
             <div class="setting-row">
@@ -1451,7 +1635,7 @@
             <p class="desc">บัญชีผู้ดูแลระบบสำหรับการสาธิต</p>
             <div class="account-row">
               <div class="avatar" style="background:linear-gradient(135deg,#4f8cff,#22d3ee)">ผ</div>
-              <div><strong>ผู้ดูแลระบบ</strong><span>admin · สิทธิ์เต็มในการตรวจสอบ</span></div>
+              <div><strong>ผู้ดูแลระบบ</strong><span>47568 · สิทธิ์เต็มในการตรวจสอบ</span></div>
             </div>
             <button type="button" class="btn btn-ghost full" data-action="logout">
               <svg class="icon"><use href="#icon-logout"></use></svg> ออกจากระบบ
@@ -1468,6 +1652,55 @@
               <li><svg class="icon"><use href="#icon-check"></use></svg> รีเซ็ตกลับค่าเริ่มต้นได้ทุกเมื่อ</li>
             </ul>
           </section>
+        </div>
+      </section>
+
+      <!-- danger zone -->
+      <section id="view-danger" class="hidden">
+        <div class="lw-danger">
+          <div class="lw-gh-card">
+            <div class="lw-gh-head">
+              <div>
+                <h2>Danger Zone</h2>
+                <p class="lw-gh-lead">พื้นที่อันตรายสำหรับควบคุมเซิร์ฟเวอร์ LoginWatch จำลอง — การเปลี่ยนแปลงในหน้านี้เป็นเพียงการจำลอง ไม่กระทบระบบจริง</p>
+              </div>
+              <div class="lw-server-pill is-online" id="lwServerPill">
+                <span class="lw-server-dot" aria-hidden="true"></span>
+                <strong id="lwServerPillText">SERVER ONLINE</strong>
+              </div>
+            </div>
+            <div class="lw-gh-box">
+              <div class="lw-gh-row">
+                <div>
+                  <h3>Restart this server</h3>
+                  <p>Force a restart of the simulated LoginWatch core. Data stays intact. If the server is offline, this restores it.</p>
+                </div>
+                <button type="button" class="lw-gh-btn" id="lwRestartBtn">Restart server</button>
+              </div>
+              <div class="lw-gh-row">
+                <div>
+                  <h3>Shut down this server</h3>
+                  <p>Once you shut down this server, all 5 simulated services go offline and login monitoring stops until you restore it. This is a simulation — no real server is harmed.</p>
+                </div>
+                <button type="button" class="lw-gh-btn" id="lwShutdownBtn">Shut down server</button>
+              </div>
+            </div>
+            <p class="lw-danger-note">
+              <svg class="icon"><use href="#icon-alert"></use></svg>
+              <span>SIMULATION ONLY · ไม่มีการเชื่อมต่อหรือสั่งปิดเซิร์ฟเวอร์จริง</span>
+            </p>
+          </div>
+
+          <div class="lw-rack-card">
+            <div class="lw-rack-head">
+              <div>
+                <span class="lw-rack-kicker">SIMULATED CORE CLUSTER</span>
+                <strong id="lwRackSummary">5/5 NODES ONLINE</strong>
+              </div>
+              <span class="lw-rack-tag">SIMULATION</span>
+            </div>
+            <div id="lwServerRack"></div>
+          </div>
         </div>
       </section>
     </main>
@@ -1659,6 +1892,65 @@
   </div>
 </div>
 
+<!-- ================= SHUTDOWN CONFIRM (GitHub-style danger flow) ================= -->
+<div class="modal-wrap lw-shutdown-modal" id="lwShutdownModal" aria-hidden="true">
+  <div class="modal lw-gh-modal" role="dialog" aria-modal="true" aria-labelledby="lwShutdownTitle">
+    <div class="lw-gh-modal-head">
+      <h3 id="lwShutdownTitle">Shut down LoginWatch server</h3>
+      <button type="button" class="lw-gh-close" id="lwShutdownClose" aria-label="ปิด">
+        <svg class="icon"><use href="#icon-x"></use></svg>
+      </button>
+    </div>
+
+    <div class="lw-gh-modal-body" id="lwShutdownStep1">
+      <div class="lw-gh-modal-icon"><svg class="icon"><use href="#icon-server"></use></svg></div>
+      <h4 class="lw-gh-modal-name">LoginWatch Server</h4>
+      <div class="lw-gh-modal-stats">
+        <span><svg class="icon"><use href="#icon-server"></use></svg> 5 simulated services</span>
+        <span><svg class="icon"><use href="#icon-mail"></use></svg> <span id="lwShutdownStatEmails">1 protected email</span></span>
+      </div>
+      <div class="lw-gh-modal-divider"></div>
+      <button type="button" class="lw-gh-btn-full" id="lwShutdownStep1Btn">I want to shut down this server</button>
+    </div>
+
+    <div class="lw-gh-modal-body hidden" id="lwShutdownStep2">
+      <div class="lw-gh-warning">
+        <svg class="icon"><use href="#icon-alert"></use></svg>
+        <span>Unexpected bad things will happen if you don't read this!</span>
+      </div>
+      <p class="lw-gh-effects">This will permanently take the simulated <strong>LoginWatch server</strong> offline. All 5 services — core, authentication, data, edge and backup — will be shut down. New login alerts and monitoring will stop until you restore it from Danger Zone.</p>
+      <button type="button" class="lw-gh-btn-full" id="lwShutdownStep2Btn">I have read and understand these effects</button>
+    </div>
+
+    <form class="lw-gh-modal-body hidden" id="lwShutdownStep3" novalidate>
+      <div class="lw-gh-modal-icon"><svg class="icon"><use href="#icon-lock"></use></svg></div>
+      <h4 class="lw-gh-modal-name">Confirm your password</h4>
+      <p class="lw-gh-confirm-copy">Enter your account password to authorise the shutdown.</p>
+      <label class="lw-gh-field-label" for="lwShutdownPassword">Password</label>
+      <input class="lw-gh-input" type="password" id="lwShutdownPassword" name="shutdownPassword" placeholder="Account password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+      <p class="lw-gh-error hidden" id="lwShutdownPasswordError" role="alert">รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง</p>
+      <div class="lw-gh-actions">
+        <button type="button" class="lw-gh-btn-secondary" id="lwShutdownCancel">Cancel</button>
+        <button type="submit" class="lw-gh-btn-danger" id="lwShutdownConfirm">Shut down server</button>
+      </div>
+      <p class="lw-gh-sim-note">SIMULATION ONLY · no real server is affected</p>
+    </form>
+  </div>
+</div>
+
+<div class="lw-shutdown-overlay" id="lwShutdownOverlay" aria-hidden="true" tabindex="-1">
+  <div class="lw-so-scan" aria-hidden="true"></div>
+  <div class="lw-so-hazard top" aria-hidden="true"></div>
+  <div class="lw-so-content">
+    <div class="lw-so-kicker">UNAUTHORIZED OVERRIDE // SIMULATION</div>
+    <div class="lw-so-title" id="lwOverlayTitle">SHUTDOWN INITIATED</div>
+    <div class="lw-so-count" id="lwOverlayCount">5</div>
+    <div class="lw-so-log" id="lwOverlayLog">Terminating CORE-01 ...</div>
+    <div class="lw-so-sub">SIMULATION ONLY · NO REAL SERVERS ARE AFFECTED</div>
+  </div>
+  <div class="lw-so-hazard bottom" aria-hidden="true"></div>
+</div>
+
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
 <script>
@@ -1672,8 +1964,11 @@
     return '<svg class="icon ' + (extra || '') + '" aria-hidden="true"><use href="#icon-' + name + '"></use></svg>';
   };
 
-  const STORAGE_KEY = 'loginwatch_demo_v2';
-  const AUTH_KEY = 'loginwatch_auth_v2';
+  const STORAGE_KEY = 'loginwatch_demo_v3';
+  const AUTH_KEY = 'loginwatch_auth_v3';
+  const LEGACY_STORAGE_KEYS = ['loginwatch_demo_v2', 'loginwatch_auth_v2'];
+  const LOGIN_USER = '47568';
+  const LOGIN_PASS = 'Jaonai55';
   const AUTO_INTERVAL = 20000;
 
   const APPS = [
@@ -1706,25 +2001,6 @@ const APP_LOGOS = {
     microsoft: "<rect x=\"1\" y=\"1\" width=\"10\" height=\"10\" fill=\"#f35325\"/><rect x=\"12\" y=\"1\" width=\"10\" height=\"10\" fill=\"#81bc06\"/><rect x=\"1\" y=\"12\" width=\"10\" height=\"10\" fill=\"#05a6f0\"/><rect x=\"12\" y=\"12\" width=\"10\" height=\"10\" fill=\"#ffba08\"/>",
   };
 
-  const ACCOUNTS = [
-    {name:'ณัฐวุฒิ ศรีสมบูรณ์', email:'nattawut.s@demo.mail'},
-    {name:'พิมพ์ชนก วงศ์สว่าง', email:'pimchanok.w@demo.mail'},
-    {name:'ธนกร อินทรีย์', email:'thanakorn.i@demo.mail'},
-    {name:'อารยา เจริญสุข', email:'araya.c@demo.mail'},
-    {name:'กิตติศักดิ์ พูลทรัพย์', email:'kittisak.p@demo.mail'},
-    {name:'ศุภลักษณ์ ธีรภาพ', email:'suphalak.t@demo.mail'},
-    {name:'วีรภัทร สุขใจ', email:'weerapat.s@demo.mail'},
-    {name:'นภัสสร มีสุข', email:'naphatsorn.m@demo.mail'},
-    {name:'ชัยวัฒน์ บุญมา', email:'chaiwat.b@demo.mail'},
-    {name:'รุ่งนภา แสงทอง', email:'rungnapa.s@demo.mail'},
-    {name:'ปริญญา กล้าหาญ', email:'parinya.k@demo.mail'},
-    {name:'สิริพร ใจดี', email:'siriporn.j@demo.mail'},
-    {name:'อนุชา พงษ์ไพร', email:'anucha.p@demo.mail'},
-    {name:'เมธาวี ทรัพย์เจริญ', email:'methawee.t@demo.mail'},
-    {name:'ภูริณัฐ ชาติไทย', email:'purinat.c@demo.mail'},
-    {name:'ลลิตา ดวงแก้ว', email:'lalita.d@demo.mail'}
-  ];
-
   const DEVICES = [
     'Windows 11','Windows 10','macOS Sonoma','macOS Sequoia','iPhone 15 Pro',
     'iPhone 14','iPad Air','Samsung Galaxy S24','Xiaomi 14','Linux (Ubuntu)','Chromebook'
@@ -1743,6 +2019,13 @@ const APP_LOGOS = {
   const DENY_REASONS = [
     'ฉันไม่ได้เข้าสู่ระบบด้วยตัวเอง','อุปกรณ์นี้ไม่คุ้นเคย','สถานที่นี้ไม่คุ้นเคย',
     'ไม่รู้จักแอปหรือบริการนี้','สงสัยว่าบัญชีถูกเข้าถึง'
+  ];
+  const SERVER_NODES = [
+    {id:'CORE-01', name:'orchestrator', load:64},
+    {id:'AUTH-02', name:'identity gateway', load:41},
+    {id:'DATA-03', name:'primary datastore', load:78},
+    {id:'EDGE-04', name:'traffic ingress', load:55},
+    {id:'BACKUP-05', name:'cold standby', load:23}
   ];
   const DEFAULT_FORM = {
     name: 'manassanankhumyaito',
@@ -1770,7 +2053,9 @@ const APP_LOGOS = {
     autoTimer: null,
     denyId: null,
     confirmResolve: null,
-    lastFocus: null
+    lastFocus: null,
+    server: 'online',
+    nodeStates: []
   };
 
   /* ---------- helpers ---------- */
@@ -1899,7 +2184,6 @@ const APP_LOGOS = {
       });
     }
     add(DEFAULT_FORM.email, DEFAULT_FORM.name, [DEFAULT_FORM.app]);
-    ACCOUNTS.forEach(function(account){ add(account.email, account.name, []); });
     return accounts;
   }
 
@@ -1993,71 +2277,6 @@ const APP_LOGOS = {
     return id;
   }
 
-  function buildSeed(){
-    const records = [];
-    const plan = [[6,4],[5,4],[4,3],[3,5],[2,4],[1,6],[0,9]];
-    let k = 0;
-
-    plan.forEach(function(entry){
-      const daysAgo = entry[0];
-      const count = entry[1];
-      for (let i = 0; i < count; i++) {
-        const account = ACCOUNTS[k % ACCOUNTS.length];
-        const app = APPS[k % APPS.length];
-        k++;
-        let when;
-        if (daysAgo === 0) {
-          const elapsedToday = Math.max(0, Date.now() - startOfDay());
-          const span = Math.max(5000, Math.min(6 * 60 * 60000, elapsedToday - 15000));
-          const fraction = i >= 5
-            ? (0.05 + (8 - i) * 0.07)
-            : (0.55 + i * 0.08);
-          when = new Date(Date.now() - Math.round(span * fraction));
-        } else {
-          when = new Date();
-          when.setHours(0,0,0,0);
-          when.setDate(when.getDate() - daysAgo);
-          when.setHours(9 + ((i * 2 + k) % 9), (i * 17 + k * 7) % 60, 0, 0);
-        }
-
-        let status = 'approved';
-        if (i === 2) status = 'denied';
-        if (daysAgo === 0) {
-          if (i >= 5) status = 'pending';
-          else if (i === 1 || i === 4) status = 'denied';
-          else status = 'approved';
-        }
-
-        const record = {
-          id: 'seed_' + daysAgo + '_' + i,
-          name: account.name,
-          email: account.email,
-          app: app.id,
-          device: DEVICES[(k + i * 3) % DEVICES.length],
-          browser: BROWSERS[(k * 2 + i) % BROWSERS.length],
-          location: LOCATIONS[(k * 3 + i) % LOCATIONS.length],
-          ip: randomIp(),
-          method: METHODS[(k + i * 2) % METHODS.length],
-          time: when.toISOString(),
-          status: status,
-          decidedAt: null,
-          decidedBy: null,
-          denyReason: ''
-        };
-
-        if (status !== 'pending') {
-          let decided = when.getTime() + (3 + (i % 7)) * 60000;
-          if (decided > Date.now() - 30000) decided = Date.now() - 45000;
-          record.decidedAt = new Date(decided).toISOString();
-          record.decidedBy = 'ผู้ดูแลระบบ';
-          if (status === 'denied') record.denyReason = DENY_REASONS[i % DENY_REASONS.length];
-        }
-        records.push(record);
-      }
-    });
-    return records;
-  }
-
   function persist(){
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -2066,6 +2285,15 @@ const APP_LOGOS = {
         customApps: state.customApps,
         settings: state.settings
       }));
+    } catch (err) {}
+  }
+
+  function purgeLegacyStorage(){
+    try {
+      LEGACY_STORAGE_KEYS.forEach(function(key){
+        localStorage.removeItem(key);
+        sessionStorage.removeItem(key);
+      });
     } catch (err) {}
   }
 
@@ -2081,7 +2309,7 @@ const APP_LOGOS = {
     } else {
       state.customApps = [];
       state.accounts = buildDefaultAccounts();
-      state.records = buildSeed();
+      state.records = [];
       persist();
     }
 
@@ -2205,7 +2433,7 @@ const APP_LOGOS = {
   }
 
   function attemptLogin(username, password){
-    return username === 'admin' && password === '1234';
+    return username === LOGIN_USER && password === LOGIN_PASS;
   }
 
   function handleLoginSubmit(event){
@@ -2250,7 +2478,8 @@ const APP_LOGOS = {
     pending:'รอตรวจสอบ',
     history:'ประวัติการเข้าสู่ระบบ',
     emails:'อีเมลที่ป้องกัน',
-    settings:'ตั้งค่า'
+    settings:'ตั้งค่า',
+    danger:'Danger Zone'
   };
 
   function setView(view){
@@ -2259,10 +2488,10 @@ const APP_LOGOS = {
     qsa('.nav-item').forEach(function(btn){
       btn.classList.toggle('active', btn.dataset.view === view);
     });
-    ['overview','pending','history','emails','settings'].forEach(function(name){
+    ['overview','pending','history','emails','settings','danger'].forEach(function(name){
       $('view-' + name).classList.toggle('hidden', name !== view);
     });
-    $('scopeBar').classList.toggle('hidden', view === 'emails' || view === 'settings');
+    $('scopeBar').classList.toggle('hidden', view === 'emails' || view === 'settings' || view === 'danger');
     closeNotif();
     closeSidebar();
     renderAll();
@@ -2291,8 +2520,10 @@ const APP_LOGOS = {
       sub = 'ทั้งหมด ' + records.length + ' รายการ · ตรวจสอบย้อนหลังได้';
     } else if (state.view === 'emails') {
       sub = 'แยกพาร์ทิชันการแจ้งเตือนตามอีเมล';
+    } else if (state.view === 'danger') {
+      sub = 'โซนอันตรายสำหรับควบคุมเซิร์ฟเวอร์จำลอง · SIMULATION ONLY';
     } else {
-      sub = 'จัดการข้อมูลตัวอย่างและการจำลอง';
+      sub = 'จัดการข้อมูลและการจำลอง';
     }
     $('pageSub').textContent = sub;
   }
@@ -2684,6 +2915,7 @@ const APP_LOGOS = {
     renderEmailScope();
     renderEmails();
     renderSettings();
+    renderDangerZone();
   }
 
   /* ---------- decisions ---------- */
@@ -2947,6 +3179,11 @@ const APP_LOGOS = {
   }
 
   function openDrawer(){
+    if (state.server !== 'online') {
+      toast(state.server === 'booting' ? 'เซิร์ฟเวอร์กำลังรีบูต กรุณารอสักครู่' : 'เซิร์ฟเวอร์ออฟไลน์อยู่ — ไปที่ Danger Zone เพื่อเปิดระบบก่อน', 'danger');
+      if (state.server === 'offline') setView('danger');
+      return;
+    }
     if (!protectedAccounts().length) {
       toast(state.accounts.length ? 'อีเมลทั้งหมดปิดการป้องกันอยู่ กรุณาเปิดก่อน' : 'ยังไม่มีอีเมลที่ป้องกัน กรุณาเพิ่มอีเมลก่อน', 'danger');
       setView('emails');
@@ -3158,7 +3395,7 @@ const APP_LOGOS = {
   }
 
   function syncLock(){
-    const open = qs('.drawer.open') || qs('.modal-wrap.open') || qs('.sidebar.open');
+    const open = qs('.drawer.open') || qs('.modal-wrap.open') || qs('.sidebar.open') || qs('.lw-shutdown-overlay.open');
     document.body.classList.toggle('lock', !!open);
   }
 
@@ -3215,6 +3452,10 @@ const APP_LOGOS = {
   }
 
   function setAuto(enabled){
+    if (enabled && state.server !== 'online') {
+      toast('เซิร์ฟเวอร์ออฟไลน์อยู่ — เปิดเซิร์ฟเวอร์ก่อนจึงจะเปิดการจำลองอัตโนมัติได้', 'danger');
+      return;
+    }
     if (enabled) {
       const scoped = state.emailFilter !== 'all' ? accountByEmail(state.emailFilter) : null;
       if (scoped && scoped.protected === false) {
@@ -3249,15 +3490,15 @@ const APP_LOGOS = {
   /* ---------- data actions ---------- */
   function resetDemo(){
     askConfirm({
-      title:'รีเซ็ตข้อมูลตัวอย่าง?',
-      text:'รายการที่คุณเพิ่มหรือยืนยันไว้จะถูกแทนที่ด้วยข้อมูลตั้งต้น 35 รายการ',
+      title:'รีเซ็ตระบบ?',
+      text:'แจ้งเตือนทั้งหมดจะถูกล้าง และคืนค่าอีเมลเริ่มต้นเพียงอีเมลเดียว (manassanun270752@gmail.com)',
       okText:'รีเซ็ต',
       tone:'normal'
     }).then(function(ok){
       if (!ok) return;
       state.accounts = buildDefaultAccounts();
       state.emailFilter = 'all';
-      state.records = buildSeed();
+      state.records = [];
       state.filter = 'all';
       state.appFilter = 'all';
       state.search = '';
@@ -3268,7 +3509,7 @@ const APP_LOGOS = {
       applyDefaultForm();
       persist();
       renderAll();
-      toast('รีเซ็ตข้อมูลตัวอย่างเรียบร้อยแล้ว', 'success');
+      toast('รีเซ็ตระบบเรียบร้อยแล้ว', 'success');
     });
   }
 
@@ -3325,24 +3566,179 @@ const APP_LOGOS = {
     toast('ส่งออก ' + rows.length + ' รายการเป็น CSV แล้ว', 'success');
   }
 
+  /* ---------- v4: simulated server shutdown ---------- */
+  function lwSleep(ms){
+    return new Promise(function(resolve){ setTimeout(resolve, ms); });
+  }
+
+  function renderServerRack(){
+    const rack = $('lwServerRack');
+    if (!rack) return;
+    rack.innerHTML = SERVER_NODES.map(function(node, i){
+      const st = state.nodeStates[i] || 'online';
+      const label = st === 'online' ? 'ONLINE' : (st === 'offline' ? 'OFFLINE' : 'BOOTING');
+      const width = st === 'online' ? node.load : (st === 'booting' ? 36 : 0);
+      return '<div class="lw-node is-' + st + '">' +
+        '<span class="lw-node-led" aria-hidden="true"></span>' +
+        '<div class="lw-node-id"><strong>' + esc(node.id) + '</strong><small>' + esc(node.name) + '</small></div>' +
+        '<div class="lw-node-meter" aria-hidden="true"><i style="width:' + width + '%"></i></div>' +
+        '<span class="lw-node-state">' + label + '</span>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderDangerZone(){
+    if (!$('lwServerPill')) return;
+    const server = state.server;
+    const modeClass = server === 'online' ? 'is-online' : (server === 'offline' ? 'is-offline' : (server === 'shutting' ? 'is-shutting' : 'is-booting'));
+    $('lwServerPill').className = 'lw-server-pill ' + modeClass;
+    $('lwServerPillText').textContent = server === 'online' ? 'SERVER ONLINE' : (server === 'offline' ? 'SERVER OFFLINE' : (server === 'shutting' ? 'SHUTTING DOWN' : 'REBOOTING'));
+    let onlineCount = 0;
+    state.nodeStates.forEach(function(st){ if (st === 'online') onlineCount++; });
+    $('lwRackSummary').textContent = onlineCount + '/' + SERVER_NODES.length + ' NODES ONLINE';
+    const restart = $('lwRestartBtn');
+    restart.textContent = server === 'offline' ? 'Restore server' : (server === 'booting' ? 'Rebooting...' : 'Restart server');
+    restart.disabled = server === 'booting' || server === 'shutting';
+    $('lwShutdownBtn').disabled = server !== 'online';
+    $('serverOfflineBanner').classList.toggle('hidden', server !== 'offline');
+    document.body.classList.toggle('lw-server-offline', server !== 'online');
+    renderServerRack();
+  }
+
+  function resetShutdownModal(){
+    $('lwShutdownStep1').classList.remove('hidden');
+    $('lwShutdownStep2').classList.add('hidden');
+    $('lwShutdownStep3').classList.add('hidden');
+    $('lwShutdownPassword').value = '';
+    $('lwShutdownPasswordError').classList.add('hidden');
+  }
+
+  function showShutdownStep(step){
+    $('lwShutdownStep1').classList.toggle('hidden', step !== 1);
+    $('lwShutdownStep2').classList.toggle('hidden', step !== 2);
+    $('lwShutdownStep3').classList.toggle('hidden', step !== 3);
+    if (step === 2) setTimeout(function(){ try { $('lwShutdownStep2Btn').focus(); } catch (err) {} }, 70);
+    if (step === 3) setTimeout(function(){ $('lwShutdownPassword').focus(); }, 70);
+  }
+
+  function openShutdownModal(){
+    if (state.server !== 'online') {
+      toast('เซิร์ฟเวอร์ออฟไลน์อยู่ — กด Restore server ก่อน', 'danger');
+      return;
+    }
+    state.lastFocus = document.activeElement;
+    resetShutdownModal();
+    const count = state.accounts.length;
+    $('lwShutdownStatEmails').textContent = count + ' protected email' + (count === 1 ? '' : 's');
+    $('lwShutdownModal').classList.add('open');
+    $('lwShutdownModal').setAttribute('aria-hidden', 'false');
+    syncLock();
+    setTimeout(function(){ try { $('lwShutdownStep1Btn').focus(); } catch (err) {} }, 70);
+  }
+
+  function closeShutdownModal(){
+    if (!$('lwShutdownModal').classList.contains('open')) return;
+    $('lwShutdownModal').classList.remove('open');
+    $('lwShutdownModal').setAttribute('aria-hidden', 'true');
+    $('lwShutdownPassword').value = '';
+    $('lwShutdownPasswordError').classList.add('hidden');
+    showShutdownStep(1);
+    syncLock();
+    restoreFocus();
+  }
+
+  function submitShutdownPassword(event){
+    if (event) event.preventDefault();
+    if (state.server !== 'online') return;
+    const input = $('lwShutdownPassword');
+    if (input.value !== LOGIN_PASS) {
+      $('lwShutdownPasswordError').classList.remove('hidden');
+      input.focus();
+      input.select();
+      return;
+    }
+    closeShutdownModal();
+    startServerShutdown();
+  }
+
+  async function startServerShutdown(){
+    if (state.server !== 'online') return;
+    state.server = 'shutting';
+    if (state.settings.auto) {
+      state.settings.auto = false;
+      stopAuto();
+      persist();
+      renderSettings();
+    }
+    closeNotif();
+    renderDangerZone();
+
+    const overlay = $('lwShutdownOverlay');
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    syncLock();
+    try { overlay.focus({preventScroll:true}); } catch (err) { try { overlay.focus(); } catch (e) {} }
+    $('lwOverlayTitle').textContent = 'SHUTDOWN INITIATED';
+    $('lwOverlayCount').textContent = '5';
+    $('lwOverlayLog').textContent = 'Terminating CORE-01 ...';
+
+    const counts = [5, 4, 3, 2, 1];
+    for (let i = 0; i < counts.length; i++) {
+      state.nodeStates[i] = 'offline';
+      renderDangerZone();
+      $('lwOverlayCount').textContent = String(counts[i]);
+      $('lwOverlayLog').textContent = 'Terminating ' + SERVER_NODES[i].id + ' ...';
+      await lwSleep(680);
+    }
+
+    $('lwOverlayTitle').textContent = 'SYSTEM OFFLINE';
+    $('lwOverlayCount').textContent = '00';
+    $('lwOverlayLog').textContent = 'All simulated services terminated. Connection lost.';
+    state.server = 'offline';
+    state.nodeStates = SERVER_NODES.map(function(){ return 'offline'; });
+    renderDangerZone();
+    await lwSleep(1550);
+
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    syncLock();
+    toast('SERVER OFFLINE — ระบบจำลองหยุดเซิร์ฟเวอร์แล้ว', 'danger');
+    setTimeout(function(){ try { $('lwRestartBtn').focus(); } catch (err) {} }, 80);
+  }
+
+  async function restartServer(){
+    if (state.server === 'booting' || state.server === 'shutting') return;
+    const wasOffline = state.server === 'offline';
+    state.server = 'booting';
+    state.nodeStates = SERVER_NODES.map(function(){ return 'booting'; });
+    renderDangerZone();
+    await lwSleep(1150);
+    if (state.server !== 'booting') return;
+    await lwSleep(1150);
+    state.server = 'online';
+    state.nodeStates = SERVER_NODES.map(function(){ return 'online'; });
+    renderDangerZone();
+    toast(wasOffline ? 'SERVER ONLINE — ระบบจำลองกลับมาออนไลน์แล้ว' : 'SERVER RESTARTED — รีสตาร์ทเซิร์ฟเวอร์จำลองแล้ว', 'success');
+  }
+
   /* ---------- bind ---------- */
   function bind(){
     $('loginForm').addEventListener('submit', handleLoginSubmit);
     qsa('[data-fill]').forEach(function(btn){
       btn.addEventListener('click', function(){
         if (btn.dataset.fill === 'user') {
-          $('loginUser').value = 'admin';
+          $('loginUser').value = LOGIN_USER;
           $('loginPass').focus();
         } else {
-          $('loginPass').value = '1234';
+          $('loginPass').value = LOGIN_PASS;
           $('loginUser').focus();
         }
         showLoginError(false);
       });
     });
     $('quickDemo').addEventListener('click', function(){
-      $('loginUser').value = 'admin';
-      $('loginPass').value = '1234';
+      $('loginUser').value = LOGIN_USER;
+      $('loginPass').value = LOGIN_PASS;
       if (typeof $('loginForm').requestSubmit === 'function') $('loginForm').requestSubmit();
       else $('loginForm').dispatchEvent(new Event('submit', {cancelable:true, bubbles:true}));
     });
@@ -3422,6 +3818,18 @@ const APP_LOGOS = {
       if (event.target === $('confirmModal')) finishConfirm(false);
     });
 
+    $('lwRestartBtn').addEventListener('click', restartServer);
+    $('lwShutdownBtn').addEventListener('click', openShutdownModal);
+    $('lwShutdownClose').addEventListener('click', closeShutdownModal);
+    $('lwShutdownCancel').addEventListener('click', closeShutdownModal);
+    $('lwShutdownStep1Btn').addEventListener('click', function(){ showShutdownStep(2); });
+    $('lwShutdownStep2Btn').addEventListener('click', function(){ showShutdownStep(3); });
+    $('lwShutdownStep3').addEventListener('submit', submitShutdownPassword);
+    $('lwShutdownPassword').addEventListener('input', function(){ $('lwShutdownPasswordError').classList.add('hidden'); });
+    $('lwShutdownModal').addEventListener('click', function(event){
+      if (event.target === $('lwShutdownModal')) closeShutdownModal();
+    });
+
     qsa('.filter-chip').forEach(function(btn){
       btn.addEventListener('click', function(){
         state.filter = btn.dataset.filter;
@@ -3463,6 +3871,7 @@ const APP_LOGOS = {
       else if (action === 'reset-demo') resetDemo();
       else if (action === 'clear-data') clearData();
       else if (action === 'manage-emails') setView('emails');
+      else if (action === 'go-danger') { closeNotif(); setView('danger'); }
       else if (action === 'add-email') openEmailModal();
       else if (action === 'delete-email') deleteEmail(target.dataset.email);
       else if (action === 'toggle-protection') toggleProtection(target.dataset.email);
@@ -3488,6 +3897,7 @@ const APP_LOGOS = {
       if ($('denyModal').classList.contains('open')) { closeDeny(); return; }
       if ($('emailModal').classList.contains('open')) { closeEmailModal(); return; }
       if ($('confirmModal').classList.contains('open')) { finishConfirm(false); return; }
+      if ($('lwShutdownModal').classList.contains('open')) { closeShutdownModal(); return; }
       if (!$('notifPanel').classList.contains('hidden')) { closeNotif(); return; }
       closeSidebar();
     });
@@ -3499,10 +3909,13 @@ const APP_LOGOS = {
 
   /* ---------- init ---------- */
   function init(){
+    purgeLegacyStorage();
     hydrate();
+    state.server = 'online';
+    state.nodeStates = SERVER_NODES.map(function(){ return 'online'; });
     fillApps();
     fillAccountAppPicker();
-    if ($('previewAppIcon')) $('previewAppIcon').innerHTML = appLogoMarkup('gmail');
+    if ($('previewAppIcon')) $('previewAppIcon').innerHTML = appLogoMarkup('instagram');
     fillSelect('fakeDevice', DEVICES);
     fillSelect('fakeBrowser', BROWSERS);
     fillSelect('fakeLocation', LOCATIONS);
@@ -3510,6 +3923,7 @@ const APP_LOGOS = {
     fillEmailSelect();
     applyDefaultForm();
     bind();
+    renderDangerZone();
     tickClock();
     state.clockTimer = setInterval(tickClock, 1000);
 
