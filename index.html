@@ -252,7 +252,7 @@
   .sidebar-card p{margin:0 0 3px;font-size:.79rem;font-weight:700}
   .sidebar-card span{display:block;font-size:.68rem;line-height:1.5;color:#93a6c4;margin-bottom:11px}
   .sidebar-card .btn{width:100%;font-size:.72rem;padding:7px 8px}
-  .sidebar-user{display:flex;align-items:center;gap:10px;padding-top:13px;border-top:1px solid var(--line-soft)}
+  .sidebar-user{display:flex;align-items:center;gap:10px;padding-top:13px;margin-top:auto;border-top:1px solid var(--line-soft)}
   .sidebar-user .avatar{width:34px;height:34px;border-radius:10px;font-size:.78rem}
   .sidebar-user-info{flex:1;min-width:0}
   .sidebar-user-info strong{display:block;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -981,7 +981,7 @@
   .alert-actions{grid-template-columns:1fr}
 }
 
-  /* ---------- v4: Danger Zone / server shutdown (GitHub-style simulation) ---------- */
+  /* ---------- v4: Danger Zone / server shutdown ---------- */
   .nav-item.nav-danger{color:#fda4af}
   .nav-item.nav-danger .icon{color:#fb7185}
   .nav-item.nav-danger:hover{background:rgba(251,113,133,.08);color:#fecdd3}
@@ -1244,7 +1244,7 @@
       </div>
     </div>
 
-    <footer class="brand-foot">พื้นที่สาธิต · ข้อมูลจำลองทั้งหมดถูกเก็บไว้ในเบราว์เซอร์ของคุณ</footer>
+    <footer class="brand-foot">ข้อมูลของคุณถูกเก็บไว้ในอุปกรณ์นี้เท่านั้น</footer>
   </div>
 
   <div class="login-panel">
@@ -1288,20 +1288,7 @@
         </button>
       </form>
 
-      <div class="demo-box">
-        <div><strong>บัญชีทดลอง</strong><span>คลิกเพื่อเติมข้อมูลเดโม</span></div>
-        <div class="cred-chips">
-          <button type="button" class="cred" data-fill="user">47568</button>
-          <button type="button" class="cred" data-fill="pass">Jaonai55</button>
-        </div>
-      </div>
-
-      <button type="button" class="btn btn-ghost quick-demo" id="quickDemo">
-        <svg class="icon"><use href="#icon-sparkles"></use></svg>
-        เข้าสู่ระบบแบบเดโม
-      </button>
-
-      <p class="login-foot">แจ้งเตือนและบัญชีทั้งหมดเป็นข้อมูลจำลองสำหรับการสาธิตเท่านั้น</p>
+      <p class="login-foot">ระบบป้องกันและเฝ้าระวังการเข้าสู่ระบบ</p>
     </div>
   </div>
 </section>
@@ -1339,15 +1326,6 @@
       </button>
     </nav>
 
-    <div class="sidebar-card">
-      <div class="sidebar-card-icon"><svg class="icon"><use href="#icon-sparkles"></use></svg></div>
-      <p>โหมดสาธิต</p>
-      <span>สร้างแจ้งเตือนการเข้าสู่ระบบปลอมและทดลองยืนยันได้อย่างอิสระ ข้อมูลไม่ถูกส่งออกจากเครื่อง</span>
-      <button type="button" class="btn btn-ghost" data-action="reset-demo">
-        <svg class="icon"><use href="#icon-refresh"></use></svg> รีเซ็ตระบบ
-      </button>
-    </div>
-
     <div class="sidebar-user">
       <div class="avatar" style="background:linear-gradient(135deg,#4f8cff,#22d3ee)">ผ</div>
       <div class="sidebar-user-info">
@@ -1384,10 +1362,9 @@
             </button>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" data-action="inject" aria-label="สร้างแจ้งเตือนการเข้าสู่ระบบ (FAKE)">
+        <button type="button" class="btn btn-primary" data-action="inject" aria-label="บันทึกเหตุการณ์การเข้าสู่ระบบ">
           <svg class="icon"><use href="#icon-plus"></use></svg>
-          <span class="btn-label">สร้างแจ้งเตือน</span>
-          <span class="fake-tag">FAKE</span>
+          <span class="btn-label">บันทึกเหตุการณ์</span>
         </button>
       </div>
     </header>
@@ -1395,7 +1372,7 @@
     <main class="content">
       <div class="lw-offline-banner hidden" id="serverOfflineBanner" role="status">
         <svg class="icon"><use href="#icon-alert"></use></svg>
-        <span><strong>SERVER OFFLINE</strong> — เซิร์ฟเวอร์ LoginWatch จำลองออฟไลน์อยู่ ระบบติดตามและสร้างแจ้งเตือนใหม่หยุดทำงาน</span>
+        <span><strong>SERVER OFFLINE</strong> — เซิร์ฟเวอร์ LoginWatch ออฟไลน์อยู่ ระบบติดตามและบันทึกเหตุการณ์ใหม่หยุดทำงาน</span>
         <button type="button" class="lw-banner-btn" data-action="go-danger">Danger Zone</button>
       </div>
       <div class="scope-bar" id="scopeBar">
@@ -1474,7 +1451,7 @@
               </div>
               <div class="queue-list" id="queueList"></div>
               <button type="button" class="inject-cta" id="queueInjectCta" data-action="inject">
-                <svg class="icon"><use href="#icon-plus"></use></svg> สร้างแจ้งเตือน FAKE
+                <svg class="icon"><use href="#icon-plus"></use></svg> บันทึกเหตุการณ์
               </button>
             </section>
 
@@ -1603,11 +1580,11 @@
       <section id="view-settings" class="hidden">
         <div class="settings-grid">
           <section class="card settings-card">
-            <h3>การจำลอง</h3>
-            <p class="desc">เปิดให้ระบบสร้างแจ้งเตือนการเข้าสู่ระบบปลอมขึ้นมาเอง เพื่อทดสอบการยืนยันอย่างต่อเนื่อง</p>
+            <h3>การเฝ้าระวังอัตโนมัติ</h3>
+            <p class="desc">ให้ระบบบันทึกเหตุการณ์การเข้าสู่ระบบใหม่โดยอัตโนมัติ และนำเข้าคิวรอตรวจสอบ</p>
             <div class="setting-row">
-              <div><strong>สร้างแจ้งเตือนอัตโนมัติ</strong><span>สุ่มบัญชีและแอปใหม่ทุก 20 วินาที</span></div>
-              <button type="button" class="switch" id="autoToggle" role="switch" aria-checked="false" aria-label="สร้างแจ้งเตือนอัตโนมัติ"></button>
+              <div><strong>เฝ้าระวังอัตโนมัติ</strong><span>เพิ่มเหตุการณ์ใหม่ทุก 20 วินาทีเมื่อเปิดใช้งาน</span></div>
+              <button type="button" class="switch" id="autoToggle" role="switch" aria-checked="false" aria-label="เฝ้าระวังอัตโนมัติ"></button>
             </div>
             <div class="setting-row">
               <div><strong>แจ้งเตือนเมื่อมีรายการใหม่</strong><span>แสดงข้อความแจ้งเตือนมุมล่างขวา</span></div>
@@ -1617,7 +1594,7 @@
 
           <section class="card settings-card">
             <h3>ข้อมูลระบบ</h3>
-            <p class="desc">จัดการแจ้งเตือนทั้งหมดที่เก็บอยู่ในเบราว์เซอร์นี้</p>
+            <p class="desc">จัดการแจ้งเตือนและประวัติที่จัดเก็บอยู่ในอุปกรณ์นี้</p>
             <div class="setting-row">
               <div><strong>รีเซ็ตระบบ</strong><span>คืนค่าอีเมลเริ่มต้น 1 อีเมล และล้างแจ้งเตือนทั้งหมด</span></div>
               <button type="button" class="btn btn-ghost" data-action="reset-demo">รีเซ็ต</button>
@@ -1632,7 +1609,7 @@
 
           <section class="card settings-card">
             <h3>บัญชีและเซสชัน</h3>
-            <p class="desc">บัญชีผู้ดูแลระบบสำหรับการสาธิต</p>
+            <p class="desc">บัญชีผู้ดูแลระบบสำหรับการจัดการและตรวจสอบเหตุการณ์</p>
             <div class="account-row">
               <div class="avatar" style="background:linear-gradient(135deg,#4f8cff,#22d3ee)">ผ</div>
               <div><strong>ผู้ดูแลระบบ</strong><span>47568 · สิทธิ์เต็มในการตรวจสอบ</span></div>
@@ -1643,8 +1620,8 @@
           </section>
 
           <section class="card settings-card">
-            <h3>เกี่ยวกับเดโม</h3>
-            <p class="desc">ทุกอย่างทำงานในเบราว์เซอร์ ไม่มีการเชื่อมต่อเซิร์ฟเวอร์</p>
+            <h3>เกี่ยวกับระบบ</h3>
+            <p class="desc">ข้อมูลของคุณถูกเก็บไว้ในอุปกรณ์นี้</p>
             <ul class="about-list">
               <li><svg class="icon"><use href="#icon-check"></use></svg> แจ้งเตือนพร้อมชื่อบัญชี แอป อุปกรณ์ และสถานที่</li>
               <li><svg class="icon"><use href="#icon-check"></use></svg> ยืนยัน “ใช่ฉัน” หรือ “ไม่ใช่ฉัน” พร้อมเหตุผล</li>
@@ -1662,7 +1639,7 @@
             <div class="lw-gh-head">
               <div>
                 <h2>Danger Zone</h2>
-                <p class="lw-gh-lead">พื้นที่อันตรายสำหรับควบคุมเซิร์ฟเวอร์ LoginWatch จำลอง — การเปลี่ยนแปลงในหน้านี้เป็นเพียงการจำลอง ไม่กระทบระบบจริง</p>
+                <p class="lw-gh-lead">พื้นที่อันตรายสำหรับควบคุมเซิร์ฟเวอร์ LoginWatch — โปรดตรวจสอบให้แน่ใจก่อนดำเนินการ</p>
               </div>
               <div class="lw-server-pill is-online" id="lwServerPill">
                 <span class="lw-server-dot" aria-hidden="true"></span>
@@ -1673,31 +1650,31 @@
               <div class="lw-gh-row">
                 <div>
                   <h3>Restart this server</h3>
-                  <p>Force a restart of the simulated LoginWatch core. Data stays intact. If the server is offline, this restores it.</p>
+                  <p>Force a restart of the LoginWatch core. Data stays intact. If the server is offline, this restores it.</p>
                 </div>
                 <button type="button" class="lw-gh-btn" id="lwRestartBtn">Restart server</button>
               </div>
               <div class="lw-gh-row">
                 <div>
                   <h3>Shut down this server</h3>
-                  <p>Once you shut down this server, all 5 simulated services go offline and login monitoring stops until you restore it. This is a simulation — no real server is harmed.</p>
+                  <p>Once you shut down this server, all 5 services go offline and login monitoring stops until you restore it. Proceed only when you intend to stop the service.</p>
                 </div>
                 <button type="button" class="lw-gh-btn" id="lwShutdownBtn">Shut down server</button>
               </div>
             </div>
             <p class="lw-danger-note">
               <svg class="icon"><use href="#icon-alert"></use></svg>
-              <span>SIMULATION ONLY · ไม่มีการเชื่อมต่อหรือสั่งปิดเซิร์ฟเวอร์จริง</span>
+              <span>คำเตือน · การปิดเซิร์ฟเวอร์จะหยุดการติดตามและการแจ้งเตือนทั้งหมดจนกว่าจะเปิดใช้งานอีกครั้ง</span>
             </p>
           </div>
 
           <div class="lw-rack-card">
             <div class="lw-rack-head">
               <div>
-                <span class="lw-rack-kicker">SIMULATED CORE CLUSTER</span>
+                <span class="lw-rack-kicker">LOGINWATCH CORE CLUSTER</span>
                 <strong id="lwRackSummary">5/5 NODES ONLINE</strong>
               </div>
-              <span class="lw-rack-tag">SIMULATION</span>
+              <span class="lw-rack-tag">LIVE</span>
             </div>
             <div id="lwServerRack"></div>
           </div>
@@ -1712,8 +1689,8 @@
 <aside class="drawer" id="injectDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
   <div class="drawer-head">
     <div>
-      <h3 id="drawerTitle">สร้างแจ้งเตือนเข้าสู่ระบบ</h3>
-      <p>จำลองเหตุการณ์เข้าสู่ระบบเพื่อทดสอบการยืนยัน</p>
+      <h3 id="drawerTitle">บันทึกเหตุการณ์เข้าสู่ระบบ</h3>
+      <p>เพิ่มรายละเอียดเหตุการณ์เพื่อให้เจ้าของบัญชีตรวจสอบและยืนยัน</p>
     </div>
     <button type="button" class="btn-icon" id="closeDrawer" aria-label="ปิด">
       <svg class="icon"><use href="#icon-x"></use></svg>
@@ -1723,13 +1700,13 @@
   <form id="injectForm" class="drawer-body" novalidate>
     <div class="fake-banner">
       <svg class="icon"><use href="#icon-alert"></use></svg>
-      <span>แจ้งเตือนนี้เป็นข้อมูลจำลอง (FAKE) ใช้เพื่อสาธิตเท่านั้น จะถูกเพิ่มเข้าคิวรอตรวจสอบ</span>
+      <span>กรอกรายละเอียดเหตุการณ์ที่ตรวจพบ ระบบจะเพิ่มรายการนี้เข้าคิวรอตรวจสอบ</span>
     </div>
 
     <div class="form-grid">
       <div class="form-field">
         <label for="fakeName">ชื่อบัญชี <span class="req">*</span></label>
-        <input type="text" id="fakeName" placeholder="เช่น ณัฐวุฒิ ศรีสมบูรณ์" autocomplete="off">
+        <input type="text" id="fakeName" placeholder="ชื่อบัญชีที่แสดงบนการแจ้งเตือน" autocomplete="off">
       </div>
       <div class="form-field">
         <label for="fakeEmail">อีเมลที่ป้องกัน <span class="req">*</span></label>
@@ -1763,15 +1740,12 @@
       <select id="fakeMethod"></select>
     </div>
 
-    <p class="form-hint">ระบบจะสุ่มไอพีและเวลาเป็นปัจจุบันให้อัตโนมัติ</p>
+    <p class="form-hint">ระบบจะบันทึกไอพีและเวลาปัจจุบันให้อัตโนมัติ</p>
   </form>
 
   <div class="drawer-foot">
-    <button type="button" class="btn btn-ghost" id="randomizeBtn">
-      <svg class="icon"><use href="#icon-refresh"></use></svg> สุ่มข้อมูล
-    </button>
     <button type="submit" class="btn btn-primary" form="injectForm">
-      <svg class="icon"><use href="#icon-plus"></use></svg> เพิ่มเข้าคิว
+      <svg class="icon"><use href="#icon-plus"></use></svg> เพิ่มเหตุการณ์
     </button>
   </div>
 </aside>
@@ -1906,7 +1880,7 @@
       <div class="lw-gh-modal-icon"><svg class="icon"><use href="#icon-server"></use></svg></div>
       <h4 class="lw-gh-modal-name">LoginWatch Server</h4>
       <div class="lw-gh-modal-stats">
-        <span><svg class="icon"><use href="#icon-server"></use></svg> 5 simulated services</span>
+        <span><svg class="icon"><use href="#icon-server"></use></svg> 5 services</span>
         <span><svg class="icon"><use href="#icon-mail"></use></svg> <span id="lwShutdownStatEmails">1 protected email</span></span>
       </div>
       <div class="lw-gh-modal-divider"></div>
@@ -1918,7 +1892,7 @@
         <svg class="icon"><use href="#icon-alert"></use></svg>
         <span>Unexpected bad things will happen if you don't read this!</span>
       </div>
-      <p class="lw-gh-effects">This will permanently take the simulated <strong>LoginWatch server</strong> offline. All 5 services — core, authentication, data, edge and backup — will be shut down. New login alerts and monitoring will stop until you restore it from Danger Zone.</p>
+      <p class="lw-gh-effects">This will take the <strong>LoginWatch server</strong> offline. All 5 services — core, authentication, data, edge and backup — will be shut down. New login alerts and monitoring will stop until you restore it from Danger Zone.</p>
       <button type="button" class="lw-gh-btn-full" id="lwShutdownStep2Btn">I have read and understand these effects</button>
     </div>
 
@@ -1933,7 +1907,6 @@
         <button type="button" class="lw-gh-btn-secondary" id="lwShutdownCancel">Cancel</button>
         <button type="submit" class="lw-gh-btn-danger" id="lwShutdownConfirm">Shut down server</button>
       </div>
-      <p class="lw-gh-sim-note">SIMULATION ONLY · no real server is affected</p>
     </form>
   </div>
 </div>
@@ -1942,11 +1915,11 @@
   <div class="lw-so-scan" aria-hidden="true"></div>
   <div class="lw-so-hazard top" aria-hidden="true"></div>
   <div class="lw-so-content">
-    <div class="lw-so-kicker">UNAUTHORIZED OVERRIDE // SIMULATION</div>
+    <div class="lw-so-kicker">RESTRICTED OPERATION // EMERGENCY SHUTDOWN</div>
     <div class="lw-so-title" id="lwOverlayTitle">SHUTDOWN INITIATED</div>
     <div class="lw-so-count" id="lwOverlayCount">5</div>
     <div class="lw-so-log" id="lwOverlayLog">Terminating CORE-01 ...</div>
-    <div class="lw-so-sub">SIMULATION ONLY · NO REAL SERVERS ARE AFFECTED</div>
+    <div class="lw-so-sub">ALL SERVICES OFFLINE · CONNECTION LOST</div>
   </div>
   <div class="lw-so-hazard bottom" aria-hidden="true"></div>
 </div>
@@ -1964,9 +1937,9 @@
     return '<svg class="icon ' + (extra || '') + '" aria-hidden="true"><use href="#icon-' + name + '"></use></svg>';
   };
 
-  const STORAGE_KEY = 'loginwatch_demo_v3';
-  const AUTH_KEY = 'loginwatch_auth_v3';
-  const LEGACY_STORAGE_KEYS = ['loginwatch_demo_v2', 'loginwatch_auth_v2'];
+  const STORAGE_KEY = 'loginwatch_state_v1';
+  const AUTH_KEY = 'loginwatch_auth_v1';
+  const LEGACY_STORAGE_KEYS = ['loginwatch_demo_v3', 'loginwatch_demo_v2', 'loginwatch_auth_v3', 'loginwatch_auth_v2'];
   const LOGIN_USER = '47568';
   const LOGIN_PASS = 'Jaonai55';
   const AUTO_INTERVAL = 20000;
@@ -2521,9 +2494,9 @@ const APP_LOGOS = {
     } else if (state.view === 'emails') {
       sub = 'แยกพาร์ทิชันการแจ้งเตือนตามอีเมล';
     } else if (state.view === 'danger') {
-      sub = 'โซนอันตรายสำหรับควบคุมเซิร์ฟเวอร์จำลอง · SIMULATION ONLY';
+      sub = 'โซนอันตรายสำหรับควบคุมเซิร์ฟเวอร์ · OPERATIONS';
     } else {
-      sub = 'จัดการข้อมูลและการจำลอง';
+      sub = 'จัดการข้อมูลและกำหนดค่าการเฝ้าระวัง';
     }
     $('pageSub').textContent = sub;
   }
@@ -3350,7 +3323,7 @@ const APP_LOGOS = {
       stopAuto();
       state.settings.auto = false;
       persist();
-      message += ' · ปิดการจำลองอัตโนมัติ';
+      message += ' · ปิดการเฝ้าระวังอัตโนมัติ';
     }
     renderAll();
     toast(message, enable ? 'success' : 'info');
@@ -3433,7 +3406,7 @@ const APP_LOGOS = {
         state.settings.auto = false;
         persist();
         renderSettings();
-        toast('ไม่มีอีเมลที่ป้องกันอยู่ จึงหยุดการจำลองอัตโนมัติ', 'danger');
+        toast('ไม่มีอีเมลที่ป้องกันอยู่ จึงหยุดการเฝ้าระวังอัตโนมัติ', 'danger');
         return;
       }
       const app = appById(record.app);
@@ -3453,7 +3426,7 @@ const APP_LOGOS = {
 
   function setAuto(enabled){
     if (enabled && state.server !== 'online') {
-      toast('เซิร์ฟเวอร์ออฟไลน์อยู่ — เปิดเซิร์ฟเวอร์ก่อนจึงจะเปิดการจำลองอัตโนมัติได้', 'danger');
+      toast('เซิร์ฟเวอร์ออฟไลน์อยู่ — เปิดเซิร์ฟเวอร์ก่อนจึงจะเปิดการเฝ้าระวังอัตโนมัติได้', 'danger');
       return;
     }
     if (enabled) {
@@ -3463,7 +3436,7 @@ const APP_LOGOS = {
         return;
       }
       if (!protectedAccounts().length) {
-        toast(state.accounts.length ? 'อีเมลทั้งหมดปิดการป้องกันอยู่ กรุณาเปิดก่อน' : 'กรุณาเพิ่มอีเมลที่ป้องกันก่อนเปิดการจำลอง', 'danger');
+        toast(state.accounts.length ? 'อีเมลทั้งหมดปิดการป้องกันอยู่ กรุณาเปิดก่อน' : 'กรุณาเพิ่มอีเมลที่ป้องกันก่อนเปิดการเฝ้าระวัง', 'danger');
         setView('emails');
         if (!state.accounts.length) openEmailModal();
         return;
@@ -3474,10 +3447,10 @@ const APP_LOGOS = {
     renderSettings();
     if (enabled) {
       startAuto();
-      toast('เปิดการสร้างแจ้งเตือนอัตโนมัติแล้ว ทุก 20 วินาที', 'info');
+      toast('เปิดการเฝ้าระวังอัตโนมัติแล้ว', 'info');
     } else {
       stopAuto();
-      toast('ปิดการสร้างแจ้งเตือนอัตโนมัติแล้ว', 'info');
+      toast('ปิดการเฝ้าระวังอัตโนมัติแล้ว', 'info');
     }
   }
 
@@ -3566,7 +3539,7 @@ const APP_LOGOS = {
     toast('ส่งออก ' + rows.length + ' รายการเป็น CSV แล้ว', 'success');
   }
 
-  /* ---------- v4: simulated server shutdown ---------- */
+  /* ---------- v4: server shutdown ---------- */
   function lwSleep(ms){
     return new Promise(function(resolve){ setTimeout(resolve, ms); });
   }
@@ -3693,7 +3666,7 @@ const APP_LOGOS = {
 
     $('lwOverlayTitle').textContent = 'SYSTEM OFFLINE';
     $('lwOverlayCount').textContent = '00';
-    $('lwOverlayLog').textContent = 'All simulated services terminated. Connection lost.';
+    $('lwOverlayLog').textContent = 'All services terminated. Connection lost.';
     state.server = 'offline';
     state.nodeStates = SERVER_NODES.map(function(){ return 'offline'; });
     renderDangerZone();
@@ -3702,7 +3675,7 @@ const APP_LOGOS = {
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
     syncLock();
-    toast('SERVER OFFLINE — ระบบจำลองหยุดเซิร์ฟเวอร์แล้ว', 'danger');
+    toast('SERVER OFFLINE — ระบบหยุดเซิร์ฟเวอร์แล้ว', 'danger');
     setTimeout(function(){ try { $('lwRestartBtn').focus(); } catch (err) {} }, 80);
   }
 
@@ -3718,30 +3691,12 @@ const APP_LOGOS = {
     state.server = 'online';
     state.nodeStates = SERVER_NODES.map(function(){ return 'online'; });
     renderDangerZone();
-    toast(wasOffline ? 'SERVER ONLINE — ระบบจำลองกลับมาออนไลน์แล้ว' : 'SERVER RESTARTED — รีสตาร์ทเซิร์ฟเวอร์จำลองแล้ว', 'success');
+    toast(wasOffline ? 'SERVER ONLINE — ระบบกลับมาออนไลน์แล้ว' : 'SERVER RESTARTED — รีสตาร์ทเซิร์ฟเวอร์แล้ว', 'success');
   }
 
   /* ---------- bind ---------- */
   function bind(){
     $('loginForm').addEventListener('submit', handleLoginSubmit);
-    qsa('[data-fill]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        if (btn.dataset.fill === 'user') {
-          $('loginUser').value = LOGIN_USER;
-          $('loginPass').focus();
-        } else {
-          $('loginPass').value = LOGIN_PASS;
-          $('loginUser').focus();
-        }
-        showLoginError(false);
-      });
-    });
-    $('quickDemo').addEventListener('click', function(){
-      $('loginUser').value = LOGIN_USER;
-      $('loginPass').value = LOGIN_PASS;
-      if (typeof $('loginForm').requestSubmit === 'function') $('loginForm').requestSubmit();
-      else $('loginForm').dispatchEvent(new Event('submit', {cancelable:true, bubbles:true}));
-    });
     $('togglePass').addEventListener('click', function(){
       const input = $('loginPass');
       const show = input.type === 'password';
@@ -3766,7 +3721,6 @@ const APP_LOGOS = {
 
     $('overlay').addEventListener('click', closeDrawer);
     $('closeDrawer').addEventListener('click', closeDrawer);
-    $('randomizeBtn').addEventListener('click', randomizeForm);
     $('injectForm').addEventListener('submit', submitInject);
     $('fakeEmail').addEventListener('change', function(event){
       const account = accountByEmail(event.target.value);
