@@ -227,6 +227,7 @@ window.LOGINWATCH_UPDATES = {
       "id": "stackmerge-fabric-1.0.2-2027-01-01",
       "date": "2027-01-01",
       "version": "v1.0.2",
+      "commit": "5ddae8a",
       "project": "StackMerge Fabric Mod",
       "category": "บัคฟิกซ์",
       "title": "StackMerge v1.0.2 — แก้ป้ายจำนวนของสัตว์และมอนที่ไม่แสดง",
