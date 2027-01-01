@@ -224,6 +224,21 @@ window.LOGINWATCH_UPDATES = {
       ]
     },
     {
+      "id": "stackmerge-fabric-1.0.2-2027-01-01",
+      "date": "2027-01-01",
+      "version": "v1.0.2",
+      "project": "StackMerge Fabric Mod",
+      "category": "บัคฟิกซ์",
+      "title": "StackMerge v1.0.2 — แก้ป้ายจำนวนของสัตว์และมอนที่ไม่แสดง",
+      "summary": "พบสาเหตุว่าป้ายจำนวนของสัตว์ไม่ขึ้นเพราะ MobRenderer และ LivingEntityRenderer มี override ของ shouldShowName ที่ตัดสินใจซ้ำและไม่ยอมแสดงชื่อมอนทั่วไปที่ไม่มีชื่อ จึงเพิ่ม client mixin สำหรับทั้งสองคลาสให้แสดงป้าย x<จำนวน> <ชื่อมอน>",
+      "points": [
+        "ตรวจ source ของ Minecraft 26.4.1 พบว่า MobRenderer.shouldShowName เรียก super แล้วยังบังคับเงื่อนไข entity.shouldShowName() หรือ custom name; สัตว์ทั่วไปจึงไม่ผ่านเงื่อนไขแม้ป้ายไอเทมจะทำงาน",
+        "เพิ่ม MobRendererMixin และ LivingEntityRendererMixin ที่ shouldShowName ทั้งสองระดับ พร้อมลงทะเบียนใน stackmerge.client.mixins.json",
+        "ตรวจใน development client แล้ว: โหลด EntityRenderer, LivingEntityRenderer และ MobRenderer ผ่าน mixin โดยไม่มี InjectionError (STACKMERGE_MIXIN_VERIFY_OK) จากนั้นลบโค้ดตรวจชั่วคราวออกจาก build จริง",
+        "Smoke-test เซิร์ฟเวอร์ v1.0.2 ผ่าน และอัปเดต stackmerge-1.0.2.jar, ZIP และ README บน Desktop แล้ว"
+      ]
+    },
+    {
       "id": "patch-2027-02",
       "date": "2027-02-01",
       "version": "2027.02",
