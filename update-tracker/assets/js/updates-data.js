@@ -323,6 +323,7 @@ window.LOGINWATCH_UPDATES = {
       "id": "stackmerge-fabric-1.0.7-2027-01-01",
       "date": "2027-01-01",
       "version": "v1.0.7",
+      "commit": "d452ae7",
       "project": "StackMerge Fabric Mod",
       "category": "อัปเดต",
       "title": "StackMerge v1.0.7 — รวมมอนทุก 0.2 วินาที และให้ตัวที่เกิดล่าสุดเป็นตัวหลักของกอง",
