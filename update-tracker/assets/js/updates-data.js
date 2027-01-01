@@ -304,6 +304,21 @@ window.LOGINWATCH_UPDATES = {
       ]
     },
     {
+      "id": "harvester-magnet-2027-01-01",
+      "date": "2027-01-01",
+      "version": "Magnet Patch",
+      "project": "Harvester Magnet (Tree Harvester / Ore Harvester)",
+      "category": "ฟีเจอร์",
+      "title": "Harvester Magnet — เพิ่มแม่เหล็กดูดไอเท็มให้ Tree Harvester และ Ore Harvester แยกกันคนละไฟล์",
+      "summary": "แพตช์สำเนาของ Tree Harvester 26.4.1-11.2 และ Ore Harvester 26.4.1-2.3 ให้มีแม่เหล็กดูดไอเท็มที่เพิ่งหล่นจากการตัดต้นไม้หรือขุดสายแร่เข้าสู่ผู้เล่น โดยไม่แก้ไฟล์ต้นฉบับและไม่รวมสองมอดเป็นไฟล์เดียว",
+      "points": [
+        "สร้างไฟล์แพตช์แยกกัน 2 ไฟล์: treeharvester-26.4.1-11.2-magnet.jar และ oreharvester-26.4.1-2.3-magnet.jar; SHA-256 ต้นฉบับใน Downloads ไม่เปลี่ยน (281DFA1C…E5C68 และ 2F1058CF…96C4E4)",
+        "เพิ่ม Mixin ที่ TAIL ของ TreeProcessing.harvestTree และ OreMineEvents.harvestOres พร้อม entrypoint Fabric ใหม่; เริ่ม session 120 tick หลังเก็บเกี่ยวจริง, สแกนเฉพาะไอเท็มอายุ <=2 tick ในพื้นที่ harvested+player ที่ขยายออก 8 บล็อก, ตั้ง pickupDelay=0, ดูดด้วยความเร็วสูงสุด 1.25 บล็อก/tick, เรียก playerTouch เมื่อใกล้ <=1.5 บล็อก และคืนแรงโน้มถ่วงถ้าหมดเวลา",
+        "ทดสอบ dedicated server (Fabric 26.4.1 + Fabric API 0.170.1 + Collective 9.13) ด้วย FakePlayer: ตัดต้นไม้ทั้งต้นแล้วได้ oak_log x5, stick x2, oak_sapling x4 เข้ากระเป๋าภายใน 0.4 วินาที; ขุดแร่เหล็ก 18 บล็อกแล้วได้ raw_iron x18 เข้ากระเป๋าภายใน 0.4 วินาที",
+        "ทดสอบโหลดไฟล์ -magnet ทั้งสองพร้อมกัน: mixins ทำงานไม่มี error; ไอเท็มเก่า/ต้นกล้าที่ไม่ได้เกิดจากการเก็บเกี่ยวรอบนั้นไม่ถูกดูด; ต้องลบ jar ต้นฉบับก่อนใส่ jar -magnet เพราะใช้ mod id เดิม; ยังไม่ได้ตรวจภาพเคลื่อนไหวฝั่ง client"
+      ]
+    },
+    {
       "id": "patch-2027-02",
       "date": "2027-02-01",
       "version": "2027.02",
