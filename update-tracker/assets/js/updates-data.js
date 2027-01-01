@@ -320,19 +320,32 @@ window.LOGINWATCH_UPDATES = {
       ]
     },
     {
-      "id": "stackmerge-fabric-1.0.7-2027-01-01",
+      "id": "harvester-magnet-original-names-2027-01-01",
       "date": "2027-01-01",
-      "version": "v1.0.7",
-      "commit": "d452ae7",
+      "version": "Magnet Patch",
+      "project": "Harvester Magnet (Tree Harvester / Ore Harvester)",
+      "category": "อัปเดต",
+      "title": "Harvester Magnet — เปลี่ยนชื่อไฟล์ที่ส่งมอบกลับเป็นชื่อเดิม แยกต้นไม้และขุดแร่เหมือนเดิม",
+      "summary": "ไฟล์แพตช์ยังเป็นสองไฟล์แยกกันเหมือนเดิม และเปลี่ยนชื่อที่ส่งมอบบน Desktop กลับเป็นชื่อเดิม treeharvester-26.4.1-11.2.jar กับ oreharvester-26.4.1-2.3.jar โดยไบต์ภายในเป็นไฟล์ที่เพิ่มแม่เหล็กและทดสอบแล้วเหมือนเดิม",
+      "points": [
+        "คัดลอกไฟล์ที่แพตช์แล้วไปใช้ชื่อเดิมบน Desktop: treeharvester-26.4.1-11.2.jar และ oreharvester-26.4.1-2.3.jar แยกกันคนละไฟล์ และลบไฟล์ชื่อ -magnet รุ่นก่อนออกจาก Desktop เพื่อกันวางผิดหรือซ้ำกัน",
+        "ไฟล์ต้นฉบับใน Downloads ไม่ถูกแก้ไข; ภายในสำเนาบน Desktop ยังเป็นมอดเดิมพร้อม entrypoint และ mixin ของแม่เหล็กเท่านั้น ไม่ได้รวมสองมอดเข้าด้วยกัน",
+        "SHA-256 ของไฟล์แพตช์ยังตรงกับรุ่นที่ทดสอบ: treeharvester 2d7211fd925d5022872e1a57297c8e912ab95f23d75bfe3bf2a5c84b729ff134, oreharvester 4b7f023b4ba9b2c62aedb9adf021babf2cf7928f7040ebca31088ed0b057f269; ไม่ได้รันทดสอบซ้ำเพราะเนื้อไฟล์เหมือนเดิมทุกไบต์"
+      ]
+    },
+    {
+      "id": "stackmerge-v1.0.6-restored-2027-01-01",
+      "date": "2027-01-01",
+      "version": "v1.0.6",
       "project": "StackMerge Fabric Mod",
       "category": "อัปเดต",
-      "title": "StackMerge v1.0.7 — รวมมอนทุก 0.2 วินาที และให้ตัวที่เกิดล่าสุดเป็นตัวหลักของกอง",
-      "summary": "ปรับการรวมมอนให้ใช้ตัวที่เกิดล่าสุด (Entity ID สูงสุด) เป็นตัวที่เหลืออยู่ ตัวเก่าจะรอรวมเข้าหาตัวใหม่แทนที่จะรวมกันเองก่อน โดยค่า interval ของไอเทมและมอนยังเป็น 4 tick (0.2 วินาที) เท่ากัน",
+      "title": "StackMerge — ถอน v1.0.7 และคืน v1.0.6 ตามคำขอ",
+      "summary": "ลบ StackMerge v1.0.7 ออกจากไฟล์ส่งมอบและ tracker แล้วคืนเวอร์ชัน 1.0.6 ทั้ง source, jar, ZIP, README และ CHANGELOG ตามคำขอของผู้ใช้",
       "points": [
-        "MobMixin.mergeNearby เก็บรายชื่อมอนรุ่นเก่าที่เข้ากันได้ไว้ก่อน; ถ้าเจอมอนใหม่กว่า (getId สูงกว่า) ที่ยังมีที่ว่างจะหยุดและรอให้ตัวใหม่เป็นผู้รับ; กองใหม่ที่เต็ม max จะถูกข้ามและไม่ถูกรวมย้อนกลับเข้าไปในตัวเก่า",
-        "ทดสอบ dedicated server แบบ tick freeze: สร้างวัวโต 3 ตัวที่ x=0.5, 1.5, 2.5; หลัง tick step 4 เหลือวัวหนึ่งตัว count 3 โดย UUID ตรงกับตัวที่เกิดล่าสุด (x=2.5) และตำแหน่งยังเป็น 2.5",
-        "ค่า interval ไอเทม/มอนยังเป็น 4 tick (0.2 วินาที) ทั้งคู่; กฎ v1.0.6 ที่ห้ามลูกสัตว์รวม, ตัวเต็มวัยชนิดเดียวกัน, อนิเมชันตายปกติพร้อม remainder ใหม่ และระบบให้อาหารยังอยู่ครบ",
-        "build stackmerge-1.0.7.jar และอัปเดต ZIP/README/CHANGELOG บน Desktop แล้ว"
+        "ย้อน MobMixin.mergeNearby กลับเป็นพฤติกรรม v1.0.6 (ไม่มี logic เลือกตัวที่เกิดล่าสุด), ตั้ง gradle version กลับเป็น 1.0.6 และคืน README/CHANGELOG ให้ตรง v1.0.6",
+        "Build ใหม่ได้ stackmerge-1.0.6.jar ขนาด 62068 ไบต์ SHA-256 28a1ed84b972a940a2600afbdaf3598a8249a4fcb05bc700e9ac38fdd1ca5f1d ตรงกับไฟล์ v1.0.6 เดิม",
+        "ลบ StackMerge-1.0.7.jar และ StackMerge-Fabric-26.4.1.zip รุ่น 1.0.7 ออกจาก Desktop/dist; แทนที่ด้วย StackMerge-1.0.6.jar และ ZIP ที่มี stackmerge-1.0.6.jar/source เท่านั้น; README บน Desktop ชี้ v1.0.6",
+        "ลบรายการ StackMerge v1.0.7 ออกจาก update tracker ตามคำขอ; ฟีเจอร์ v1.0.6 ยังอยู่ครบ (รวมทุก 0.2 วินาที, กองล่าสุดเป็นผู้รับสำหรับไอเทม, แยกตัวที่ให้อาหาร, อนิเมชันตายปกติ, ห้ามลูกสัตว์รวม)"
       ]
     },
     {
