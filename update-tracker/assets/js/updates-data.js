@@ -307,6 +307,7 @@ window.LOGINWATCH_UPDATES = {
       "id": "harvester-magnet-2027-01-01",
       "date": "2027-01-01",
       "version": "Magnet Patch",
+      "commit": "9640b0e",
       "project": "Harvester Magnet (Tree Harvester / Ore Harvester)",
       "category": "ฟีเจอร์",
       "title": "Harvester Magnet — เพิ่มแม่เหล็กดูดไอเท็มให้ Tree Harvester และ Ore Harvester แยกกันคนละไฟล์",
