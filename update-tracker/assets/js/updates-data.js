@@ -275,6 +275,7 @@ window.LOGINWATCH_UPDATES = {
       "id": "stackmerge-fabric-1.0.5-2027-01-01",
       "date": "2027-01-01",
       "version": "v1.0.5",
+      "commit": "e5e9aca",
       "project": "StackMerge Fabric Mod",
       "category": "อัปเดต",
       "title": "StackMerge v1.0.5 — รวมทุก 0.2 วินาที, ตัวที่ให้อาหารแยกออกไป, กองที่เหลืออยู่ตำแหน่งเดิม และรอพร้อมก่อนรวมกลับ",
