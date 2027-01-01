@@ -195,6 +195,7 @@ window.LOGINWATCH_UPDATES = {
       "id": "stackmerge-fabric-1.0.0-2027-01-01",
       "date": "2027-01-01",
       "version": "v1.0.0",
+      "commit": "2fdd09d",
       "project": "StackMerge Fabric Mod",
       "category": "Minecraft Mod",
       "title": "StackMerge — Fabric Mod รวมกองไอเทมและมอนพร้อมแสดงจำนวนจริง",
