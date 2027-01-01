@@ -211,6 +211,7 @@ window.LOGINWATCH_UPDATES = {
       "id": "stackmerge-fabric-1.0.1-2027-01-01",
       "date": "2027-01-01",
       "version": "v1.0.1",
+      "commit": "3de6418",
       "project": "StackMerge Fabric Mod",
       "category": "บัคฟิกซ์",
       "title": "StackMerge v1.0.1 — รวมไอเทมทันทีหลังดรอป และแก้ระบบเก็บของเข้ากระเป๋า",
