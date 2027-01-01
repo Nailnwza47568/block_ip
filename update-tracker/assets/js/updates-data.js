@@ -291,6 +291,7 @@ window.LOGINWATCH_UPDATES = {
       "id": "stackmerge-fabric-1.0.6-2027-01-01",
       "date": "2027-01-01",
       "version": "v1.0.6",
+      "commit": "a554ecd",
       "project": "StackMerge Fabric Mod",
       "category": "บัคฟิกซ์",
       "title": "StackMerge v1.0.6 — อนิเมชันตายปกติของตัวที่ถูกฆ่า ตัวที่เหลือยืนปกติ และห้ามลูกสัตว์สแตกกัน",
