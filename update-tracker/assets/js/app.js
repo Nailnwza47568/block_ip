@@ -1,6 +1,7 @@
 /*
- * NovaTrack — LoginWatch update tracker (block_ip/update-tracker)
- * Real past updates come from LoginWatch git commits in Nailnwza47568/block_ip.
+ * NovaTrack — update tracker for LoginWatch and other projects (block_ip/update-tracker)
+ * Real past updates come from LoginWatch git commits in Nailnwza47568/block_ip,
+ * plus verified work logs such as the Control Panel unslop pass.
  * Future entries are monthly security-patch plans; there is no Danger Zone here.
  */
 (function () {
@@ -177,6 +178,9 @@
       var version = item.commit
         ? '<a class="update-version" href="' + esc(data.repo.url + '/commit/' + item.commit) + '" target="_blank" rel="noopener noreferrer" title="ดูคอมมิตนี้บน GitHub">' + esc(item.version) + '</a>'
         : '<span class="update-version">' + esc(item.version) + '</span>';
+      var project = item.project
+        ? '<span class="update-project">' + esc(item.project) + '</span>'
+        : '';
       var points = isDone && item.points && item.points.length
         ? '<ul class="update-points">' + item.points.map(function (point) { return '<li>' + esc(point) + '</li>'; }).join('') + '</ul>'
         : '';
@@ -193,7 +197,7 @@
           '<time class="update-time" datetime="' + esc(item.date) + '">' + esc(formatDate(item.date)) + '</time>' +
           tag +
         '</div>' +
-        '<div class="update-tags">' + version + '<span class="update-cat">' + esc(item.category) + '</span></div>' +
+        '<div class="update-tags">' + version + project + '<span class="update-cat">' + esc(item.category) + '</span></div>' +
         '<p class="update-desc">' + esc(item.summary) + '</p>' +
         points +
       '</li>';

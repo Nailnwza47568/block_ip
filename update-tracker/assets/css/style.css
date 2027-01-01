@@ -205,6 +205,7 @@ svg.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-w
 }
 a.update-version:hover{background:#e2e8f0;color:var(--ink)}
 .update.is-scheduled .update-version{color:#7d8ea4}
+.update-project{display:inline-block;padding:1px 7px;border:1px solid #d8e6fb;border-radius:999px;background:#edf4ff;color:#255b9a;font-size:.68rem;font-weight:600;line-height:1.55}
 .update-cat{font-size:.68rem;font-weight:600;color:#8495aa;letter-spacing:.02em}
 .update-points{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:5px;max-width:620px}
 .update-points li{position:relative;padding-left:18px;font-size:.81rem;line-height:1.65;color:#61748d}
