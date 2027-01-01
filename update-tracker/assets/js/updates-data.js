@@ -259,6 +259,7 @@ window.LOGINWATCH_UPDATES = {
       "id": "stackmerge-fabric-1.0.4-2027-01-01",
       "date": "2027-01-01",
       "version": "v1.0.4",
+      "commit": "56c5c41",
       "project": "StackMerge Fabric Mod",
       "category": "อัปเดต",
       "title": "StackMerge v1.0.4 — รวมทุก 0.5 วินาที, กองล่าสุดเป็นหลัก, แยกตัวที่ให้อาหาร และการรวมที่เสถียรขึ้น",
