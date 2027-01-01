@@ -243,6 +243,7 @@ window.LOGINWATCH_UPDATES = {
       "id": "stackmerge-fabric-1.0.3-2027-01-01",
       "date": "2027-01-01",
       "version": "v1.0.3",
+      "commit": "9b2a3e6",
       "project": "StackMerge Fabric Mod",
       "category": "บัคฟิกซ์",
       "title": "StackMerge v1.0.3 — แก้สัตว์ค้างท่าล้มหลังฆ่าไม่ครบกลุ่ม และแก้การรวมที่พลาดเพราะสถานะชั่วคราว",
